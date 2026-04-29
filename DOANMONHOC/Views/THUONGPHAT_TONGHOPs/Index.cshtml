@@ -1,0 +1,119 @@
+﻿@model IEnumerable<DOANMONHOC.Models.THUONGPHAT_TONGHOP>
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+@{
+    ViewBag.Title = "Quản lý Thưởng Phạt";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid mt-4">
+    <div class="row mb-4 align-items-center">
+        <div class="col-md-6">
+            <h2 class="text-primary font-weight-bold"><i class="fas fa-gift mr-2"></i>DANH SÁCH THƯỞNG PHẠT</h2>
+            <p class="text-muted small">Quản lý ngân sách thưởng dự án và các khoản kỷ luật nhân sự.</p>
+        </div>
+        <div class="col-md-6 text-right">
+            <a href="@Url.Action("Create")" class="btn btn-primary shadow-sm rounded-pill px-4">
+                <i class="fas fa-plus mr-1"></i> Thêm quyết định
+            </a>
+        </div>
+    </div>
+
+    <div class="card shadow border-0">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="thead-light">
+                        <tr>
+                            <th class="pl-4">Loại & Nhân viên</th>
+                            <th>Số tiền</th>
+                            <th>Lý do & Ghi chú</th>
+                            <th>Ngày áp dụng</th>
+                            <th class="text-right pr-4">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="pl-4">
+                                  
+                                    @if (item.LOAI != null && (item.LOAI.ToLower().Contains("thuong") || item.LOAI.ToLower().Contains("thưởng")))
+                                    {
+                                        <span class="badge badge-success-soft text-success px-2 py-1 mb-1">
+                                            <i class="fas fa-arrow-up mr-1"></i>Thưởng
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-danger-soft text-danger px-2 py-1 mb-1">
+                                            <i class="fas fa-arrow-down mr-1"></i>Phạt
+                                        </span>
+                                    }
+                                    <div class="font-weight-bold text-dark">@item.NHANVIEN.HOTEN</div>
+                                </td>
+                                <td>
+                                    <div class="text-primary font-weight-bold">@String.Format("{0:N0}", item.SOTIEN)</div>
+
+
+                                    @if (item.HE_SO != null && item.HE_SO > 0)
+                                    {
+                                        <div class="badge badge-light border text-muted x-small mt-1">
+                                            Hệ số: x@(item.HE_SO)
+                                        </div>
+                                    }
+                                </td>
+                                <td>
+                                    <div class="small font-weight-bold text-dark">@item.LYDO</div>
+                                    <div class="x-small text-muted font-italic">@item.GHICHU</div>
+                                </td>
+                                <td>
+                                    <div class="small text-muted"><i class="far fa-calendar-alt mr-1"></i>@String.Format("{0:dd/MM/yyyy}", item.NGAY_APDUNG)</div>
+                                </td>
+                                <td class="text-right pr-4">
+                                    <div class="btn-group shadow-sm">
+                                        <a href="@Url.Action("Edit", new { id = item.MATP })" class="btn btn-sm btn-outline-primary"><i class="fas fa-edit"></i></a>
+                                        <a href="@Url.Action("Details", new { id = item.MATP })" class="btn btn-sm btn-outline-info"><i class="fas fa-eye"></i></a>
+                                        <a href="@Url.Action("Delete", new { id = item.MATP })" class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i></a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .x-small {
+        font-size: 11px;
+    }
+
+    .table td {
+        vertical-align: middle !important;
+    }
+
+    .thead-light th {
+        background-color: #f8f9fc !important;
+        text-transform: uppercase;
+        font-size: 11px;
+        font-weight: 800;
+        color: #4e73df;
+    }
+
+    .badge-success-soft {
+        background-color: #e8f5e9;
+        border: 1px solid #c8e6c9;
+    }
+
+    .badge-danger-soft {
+        background-color: #ffebee;
+        border: 1px solid #ffcdd2;
+    }
+</style>

@@ -1,0 +1,100 @@
+﻿@model DOANMONHOC.Models.KETQUA_PHONGVAN
+@{
+    ViewBag.Title = "Thêm mới kết quả phỏng vấn";
+}
+
+<div class="container mt-4">
+    <h2>Nhập kết quả phỏng vấn</h2>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-horizontal">
+            <hr />
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <div class="form-group">
+                <label class="control-label col-md-2">Chọn ứng viên</label>
+                <div class="col-md-10">
+                    @Html.DropDownList("MAUV", null, "-- Chọn ứng viên --", htmlAttributes: new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.MAUV, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.NGAYPV, "Ngày phỏng vấn", htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.NGAYPV, new { htmlAttributes = new { @class = "form-control", type = "date" } })
+                    @Html.ValidationMessageFor(model => model.NGAYPV, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.DIEM, "Điểm số", htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @* Thêm id="txtDiem" để bắt sự kiện *@
+                    @Html.EditorFor(model => model.DIEM, new { htmlAttributes = new { @class = "form-control", @placeholder = "Ví dụ: 8.5", @id = "txtDiem" } })
+                    @Html.ValidationMessageFor(model => model.DIEM, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.NHANXET, "Nhận xét đánh giá", htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.TextAreaFor(model => model.NHANXET, new { @class = "form-control", @rows = "3", @placeholder = "Nhập đánh giá chi tiết..." })
+                    @Html.ValidationMessageFor(model => model.NHANXET, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            @* --- ĐỔI Ô NHẬP THÀNH DROP LIST ĐẬU/RỚT --- *@
+            <div class="form-group">
+                @Html.LabelFor(model => model.KETQUA, "Kết quả", htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.DropDownListFor(model => model.KETQUA, new List<SelectListItem>
+                    {
+                        new SelectListItem { Text = "Đậu", Value = "Đậu" },
+                        new SelectListItem { Text = "Rớt", Value = "Rớt" },
+                      
+                    }, "-- Chọn kết quả --", new { @class = "form-control", @id = "ddlKetQua" })
+                    @Html.ValidationMessageFor(model => model.KETQUA, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="col-md-offset-2 col-md-10">
+                    <input type="submit" value="Lưu kết quả" class="btn btn-primary" />
+                    @Html.ActionLink("Quay lại", "Index", null, new { @class = "btn btn-default" })
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+          
+            $("#txtDiem").on("input", function () {
+                var diem = parseFloat($(this).val());
+                if (!isNaN(diem)) {
+                    if (diem >= 5) {
+                        $("#ddlKetQua").val("Đậu").css("border-color", "green");
+                    } else {
+                        $("#ddlKetQua").val("Rớt").css("border-color", "red");
+                    }
+                }
+            });
+
+      
+            $("#ddlKetQua").change(function () {
+                var val = $(this).val();
+                if (val === "Đậu") $(this).css("border-color", "green");
+                else if (val === "Rớt") $(this).css("border-color", "red");
+                else $(this).css("border-color", "#ccc");
+            });
+        });
+    </script>
+}

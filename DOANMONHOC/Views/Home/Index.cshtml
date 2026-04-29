@@ -1,0 +1,207 @@
+﻿@{
+    ViewBag.Title = "Bảng Điều Khiển Nhân Sự";
+}
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+    :root {
+        --primary: #4e73df;
+        --success: #1cc88a;
+        --warning: #f6c23e;
+        --danger: #e74a3b;
+    }
+
+    .dashboard-card {
+        border-radius: 20px;
+        border: none;
+        transition: all 0.3s ease;
+        background: white;
+        height: 100%;
+    }
+
+        .dashboard-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+        }
+
+    .welcome-card {
+        background: linear-gradient(135deg, rgba(78, 115, 223, 0.05) 0%, rgba(34, 74, 190, 0.05) 100%);
+        border: 1px solid rgba(78, 115, 223, 0.1);
+    }
+
+    .count-number {
+        font-size: 2.8rem !important;
+        font-weight: 800 !important;
+        line-height: 1;
+        margin: 10px 0;
+        display: block;
+    }
+
+    .stat-label {
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 0.5px;
+    }
+
+    .icon-overlay {
+        position: absolute;
+        right: 15px;
+        bottom: 10px;
+        opacity: 0.1;
+        font-size: 4rem;
+    }
+
+   
+    .section-title {
+        position: relative;
+        padding-left: 15px;
+        border-left: 5px solid var(--primary);
+    }
+</style>
+
+<div class="container-fluid mt-4">
+    @* --- BANNER CHÀO MỪNG --- *@
+    <div class="card shadow-sm dashboard-card welcome-card mb-4 p-4" data-aos="fade-down">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="text-primary font-weight-bold mb-0">Chào mừng trở lại!</h1>
+                <p class="lead text-muted">Hệ thống quản lý nhân sự HRM</p>
+                <div class="small text-muted mt-3">
+                    <i class="fas fa-calendar-check text-primary mr-2"></i> Hôm nay: @DateTime.Now.ToString("dd/MM/yyyy")
+                </div>
+            </div>
+            <div class="col-lg-4 d-none d-lg-block text-right">
+                <img src="@Url.Content("~/Content/Images/pc1.jpg")" class="img-fluid rounded shadow-sm" style="max-height: 150px;">
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-xl-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+            <div class="card shadow-sm dashboard-card border-left-primary p-3">
+                <div class="stat-label text-primary">Tổng hồ sơ nhân sự</div>
+                <div class="counter count-number text-primary" data-count="@ViewBag.TongNhanSu">0</div>
+                <div class="font-weight-bold text-dark">Hồ sơ hệ thống</div>
+                <i class="fas fa-database icon-overlay"></i>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="card shadow-sm dashboard-card border-left-success p-3">
+                <div class="stat-label text-success">Đang làm việc</div>
+                <div class="counter count-number text-success" data-count="@ViewBag.NhanVienDangLam">0</div>
+                <div class="font-weight-bold text-dark">Nhân sự hiện diện</div>
+                <i class="fas fa-user-check icon-overlay"></i>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+            <div class="card shadow-sm dashboard-card border-left-danger p-3">
+                <div class="stat-label text-danger">Nhân sự đã nghỉ</div>
+                <div class="counter count-number text-danger" data-count="@ViewBag.NhanVienDaNghi">0</div>
+                <div class="font-weight-bold text-dark">Hồ sơ lưu trữ</div>
+                <i class="fas fa-user-minus icon-overlay"></i>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="400">
+            <div class="card shadow-sm dashboard-card border-left-warning p-3">
+                <div class="stat-label text-warning">Hợp đồng hiệu lực</div>
+                <div class="counter count-number text-warning" data-count="95">0</div>
+                <div class="font-weight-bold text-dark">Tỷ lệ %</div>
+                <i class="fas fa-file-contract icon-overlay"></i>
+            </div>
+        </div>
+    </div>
+
+    @* --- BIỂU ĐỒ BẢO HIỂM --- *@
+    <div class="row">
+        <div class="col-12 mb-4" data-aos="zoom-in">
+            <div class="card shadow-sm dashboard-card p-4">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <h5 class="font-weight-bold">Tình trạng bảo hiểm</h5>
+                        <p class="text-muted mb-0">98% nhân viên đã đóng BHXH</p>
+                    </div>
+                    <div style="width: 100px; height: 100px;">
+                        <canvas id="miniInsuranceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   
+    <h4 class="mb-4 font-weight-bold section-title">Chức năng chính</h4>
+    <div class="row">
+        <div class="col-md-4 mb-4" data-aos="fade-right">
+            <div class="card shadow-sm dashboard-card text-center p-4">
+                <a href="@Url.Action("Index", "NHANVIENs")" class="text-decoration-none text-dark">
+                    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 60px; height: 60px;">
+                        <i class="fas fa-user-tie fa-2x"></i>
+                    </div>
+                    <h6 class="font-weight-bold">QUẢN LÝ NHÂN VIÊN</h6>
+                    <button class="btn btn-primary btn-sm rounded-pill mt-2">Truy cập</button>
+                </a>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4" data-aos="fade-up">
+            <div class="card shadow-sm dashboard-card text-center p-4">
+                <a href="@Url.Action("Index", "THONGTINBAOHIEMs")" class="text-decoration-none text-dark">
+                    <div class="bg-success text-white rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 60px; height: 60px;">
+                        <i class="fas fa-user-shield fa-2x"></i>
+                    </div>
+                    <h6 class="font-weight-bold">QUẢN LÝ BẢO HIỂM</h6>
+                    <button class="btn btn-success btn-sm rounded-pill mt-2">Truy cập</button>
+                </a>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4" data-aos="fade-left">
+            <div class="card shadow-sm dashboard-card text-center p-4">
+                <a href="@Url.Action("Index", "THONGTINSUCKHOEs")" class="text-decoration-none text-dark">
+                    <div class="bg-danger text-white rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 60px; height: 60px;">
+                        <i class="fas fa-heartbeat fa-2x"></i>
+                    </div>
+                    <h6 class="font-weight-bold">QUẢN LÝ SỨC KHỎE</h6>
+                    <button class="btn btn-danger btn-sm rounded-pill mt-2">Truy cập</button>
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    AOS.init({ duration: 800, once: true });
+
+    document.querySelectorAll('.counter').forEach(c => {
+        const target = +c.getAttribute('data-count');
+        let count = 0;
+        const inc = target / 40;
+        const update = () => {
+            if (count < target) {
+                count += inc;
+                c.innerText = Math.ceil(count);
+                setTimeout(update, 20);
+            } else {
+                c.innerText = target;
+            }
+        };
+        setTimeout(update, 500);
+    });
+
+    const ctx = document.getElementById('miniInsuranceChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            datasets: [{
+                data: [98, 2],
+                backgroundColor: ['#f6c23e', '#f8f9fc'],
+                borderWidth: 0
+            }]
+        },
+        options: { cutout: '80%', plugins: { tooltip: { enabled: false } } }
+    });
+</script>

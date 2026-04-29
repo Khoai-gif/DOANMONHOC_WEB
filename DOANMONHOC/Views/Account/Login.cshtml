@@ -1,0 +1,320 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Construction - Zodiac Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+
+    <style>
+        :root {
+            --gold: #f59e0b;
+            --gold-hover: #fbbf24;
+            --bg-deep: #020617;
+            --card-bg: rgba(15, 23, 42, 0.75);
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-deep);
+            color: #f8fafc;
+            overflow: hidden;
+        }
+
+        .planet {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .p-small-1 {
+            width: 40px;
+            height: 40px;
+            top: 15%;
+            left: 40%;
+            background: radial-gradient(circle at 30% 30%, #334155, #000);
+            opacity: 0.6;
+            animation: planetFloat 12s infinite reverse;
+        }
+
+        .p-small-2 {
+            width: 80px;
+            height: 80px;
+            bottom: 15%;
+            left: 45%;
+            background: radial-gradient(circle at 30% 30%, #1e3a8a, #000);
+            opacity: 0.4;
+            filter: blur(1px);
+            animation: planetFloat 20s infinite;
+        }
+
+        .p-far {
+            width: 150px;
+            height: 150px;
+            top: 5%;
+            right: 5%;
+            background: radial-gradient(circle at 30% 30%, #450a0a, #000);
+            opacity: 0.3;
+            filter: blur(3px);
+        }
+
+        .stars-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.5;
+            animation: twinkle var(--d) infinite;
+        }
+
+        .shooting-star {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            width: 2px;
+            height: 2px;
+            background: linear-gradient(90deg, white, transparent);
+            box-shadow: 0 0 10px white;
+            animation: shoot 5s infinite;
+            opacity: 0;
+        }
+
+        @@keyframes planetFloat {
+            0%, 100% {
+                transform: translateY(-50%) translateX(0);
+            }
+
+            50% {
+                transform: translateY(-55%) translateX(15px);
+            }
+        }
+
+        @@keyframes twinkle {
+            0%, 100% {
+                opacity: 0.3;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+
+        @@keyframes shoot {
+            0% {
+                transform: translateX(0) translateY(0) rotate(-45deg) scale(0);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            30% {
+                transform: translateX(-500px) translateY(500px) rotate(-45deg) scale(1);
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 0;
+            }
+        }
+
+        .main-wrapper {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            z-index: 10;
+            position: relative;
+        }
+
+        .brand-section {
+            flex: 1.4;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 8% 0 8% 8%;
+        }
+
+        #vanta-canvas {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+
+        .brand-section h1 {
+            font-size: 6rem;
+            font-weight: 900;
+            margin: 0;
+            line-height: 0.8;
+            color: var(--gold);
+            text-shadow: 0 0 40px rgba(245, 158, 11, 0.5);
+        }
+
+            .brand-section h1 span {
+                color: white;
+                display: block;
+                font-weight: 100;
+                font-size: 2rem;
+                letter-spacing: 15px;
+                margin-top: 15px;
+            }
+
+        .login-section {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 380px;
+            background: var(--card-bg);
+            backdrop-filter: blur(30px);
+            padding: 40px;
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 0 60px rgba(0,0,0,0.8);
+        }
+
+        .form-control {
+            width: 100%;
+            height: 50px;
+            background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            color: white;
+            padding: 0 15px;
+            margin-bottom: 20px;
+            box-sizing: border-box; 
+        }
+
+        .btn-login {
+            width: 100%;
+            height: 55px;
+            background: var(--gold);
+            border: none;
+            border-radius: 12px;
+            font-weight: 900;
+            color: #000;
+            cursor: pointer;
+            transition: 0.4s;
+        }
+
+            .btn-login:hover {
+                transform: scale(1.05);
+                box-shadow: 0 0 25px var(--gold);
+            }
+
+        .error-message {
+            color: #ef4444;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+            text-align: center;
+            background: rgba(239, 68, 68, 0.1);
+            padding: 10px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div id="vanta-canvas"></div>
+
+    <div class="stars-container" id="starField"></div>
+    <div class="shooting-star"></div>
+
+    <div class="planet p-small-1"></div>
+    <div class="planet p-small-2"></div>
+    <div class="planet p-far"></div>
+
+    <div class="main-wrapper">
+        <div class="brand-section">
+            <div class="brand-content">
+                
+                <p style="color: #64748b; border-left: 3px solid var(--gold); padding-left: 20px; font-weight: 300; max-width: 400px;">
+                     HỆ THỐNG LOGIN  <br>
+                  
+                </p>
+            </div>
+        </div>
+
+        <div class="login-section">
+            <div class="login-card">
+                <div style="text-align: center; margin-bottom: 35px;">
+                    <h2 style="letter-spacing: 6px; font-weight: 900; margin: 0;">TRANG CHỦ LOGIN</h2>
+                    <span style="font-size: 0.7rem; color: var(--gold);">XIN CHÀO </span>
+                </div>
+
+                @using (Html.BeginForm("Login", "Account", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken() 
+
+                    if (ViewBag.Error != null)
+                    {
+                        <div class="error-message">
+                            @ViewBag.Error
+                        </div>
+                    }
+
+                    <input name="username" class="form-control" placeholder="Mã định danh" required autocomplete="off" />
+                    <input type="password" name="password" class="form-control" placeholder="Mật khẩu" required />
+
+                    <button type="submit" class="btn-login">ĐĂNG NHẬP</button>
+                }
+            </div>
+        </div>
+    </div>
+
+    <script>
+       
+        const field = document.getElementById('starField');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.width = star.style.height = Math.random() * 3 + 'px';
+            star.style.setProperty('--d', Math.random() * 3 + 2 + 's');
+            field.appendChild(star);
+        }
+
+    
+        VANTA.NET({
+            el: "#vanta-canvas",
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            scale: 1.00,
+            scaleMobile: 1.00,
+            color: 0xf59e0b,
+            backgroundColor: 0x020617,
+            points: 15.00,
+            maxDistance: 22.00,
+            spacing: 16.00,
+            showDots: true
+        });
+    </script>
+</body>
+</html>

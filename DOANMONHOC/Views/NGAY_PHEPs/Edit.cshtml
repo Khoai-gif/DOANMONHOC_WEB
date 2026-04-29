@@ -1,0 +1,113 @@
+﻿@model DOANMONHOC.Models.NGAY_PHEP
+
+@{
+    ViewBag.Title = "Duyệt Đơn Nghỉ Phép";
+}
+
+<h2>Cập nhật & Duyệt đơn nghỉ</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        @Html.HiddenFor(model => model.MAPHEP)
+        @Html.HiddenFor(model => model.NGAYTAO) 
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.MANV, "Nhân viên", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("MANV", null, htmlAttributes: new { @class = "form-control", @readonly = "readonly" })
+                @Html.ValidationMessageFor(model => model.MANV, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.LOAI, "Loại nghỉ", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownListFor(model => model.LOAI, new List<SelectListItem>
+                {
+                    new SelectListItem { Text = "Nghỉ phép (Có lương)", Value = "Nghỉ phép" },
+                    new SelectListItem { Text = "Nghỉ không lương/Không phép", Value = "Không phép" }
+                }, new { @class = "form-control", @id = "LOAI" })
+                @Html.ValidationMessageFor(model => model.LOAI, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.NGAY_BATDAU, "Ngày bắt đầu", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.NGAY_BATDAU, "{0:yyyy-MM-dd}", new { @class = "form-control", @type = "date", @id = "NGAY_BATDAU" })
+                @Html.ValidationMessageFor(model => model.NGAY_BATDAU, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.NGAY_KETTHUC, "Ngày kết thúc", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.NGAY_KETTHUC, "{0:yyyy-MM-dd}", new { @class = "form-control", @type = "date", @id = "NGAY_KETTHUC" })
+                @Html.ValidationMessageFor(model => model.NGAY_KETTHUC, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.SOGIO, "Tổng số giờ", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.SOGIO, new { htmlAttributes = new { @class = "form-control", @id = "SOGIO", @readonly = "readonly" } })
+                <small class="text-muted">Tự động tính dựa trên số ngày nghỉ.</small>
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.LYDO, "Lý do", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.LYDO, new { htmlAttributes = new { @class = "form-control" } })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.TRANGTHAI, "Trạng thái duyệt", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+           
+                @Html.DropDownListFor(model => model.TRANGTHAI, new List<SelectListItem>
+                {
+                    new SelectListItem { Text = "Chờ duyệt", Value = "Chờ duyệt" },
+                    new SelectListItem { Text = "Đã duyệt", Value = "Đã duyệt" },
+                    new SelectListItem { Text = "Từ chối", Value = "Từ chối" }
+                }, new { @class = "form-control" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Lưu thay đổi & Cập nhật lương" class="btn btn-success" />
+            </div>
+        </div>
+    </div>
+}
+
+<div>
+    @Html.ActionLink("Quay lại danh sách", "Index")
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        $(document).ready(function () {
+            function tinhSoGio() {
+                var s = $('#NGAY_BATDAU').val();
+                var e = $('#NGAY_KETTHUC').val();
+                if (s && e) {
+                    var d1 = new Date(s);
+                    var d2 = new Date(e);
+                    var days = Math.floor((d2 - d1) / (1000 * 60 * 60 * 24)) + 1;
+                    if (days > 0) $('#SOGIO').val(days * 8);
+                    else $('#SOGIO').val(0);
+                }
+            }
+            $('#NGAY_BATDAU, #NGAY_KETTHUC').change(tinhSoGio);
+        });
+    </script>
+}

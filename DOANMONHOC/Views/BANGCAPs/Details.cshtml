@@ -1,0 +1,26 @@
+﻿@model DOANMONHOC.Models.BANGCAP
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>BANGCAP</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.TENBC)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TENBC)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.MABC }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

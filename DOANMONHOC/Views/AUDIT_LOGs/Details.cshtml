@@ -1,0 +1,58 @@
+﻿@model DOANMONHOC.Models.AUDIT_LOG
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>AUDIT_LOG</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.TENBANG)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TENBANG)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.HANHDONG)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.HANHDONG)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.NGUOITHUCHIEN)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.NGUOITHUCHIEN)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.THOIGIAN)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.THOIGIAN)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.GHICHU)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.GHICHU)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.ID }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

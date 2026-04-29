@@ -1,0 +1,26 @@
+﻿@model DOANMONHOC.Models.KYNANG
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>KYNANG</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.TENKN)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TENKN)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.MAKN }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

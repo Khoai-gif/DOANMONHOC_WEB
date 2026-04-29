@@ -1,0 +1,225 @@
+﻿@model IEnumerable<DOANMONHOC.Models.DANHMUC_NGAYLE>
+
+@{
+    ViewBag.Title = "Lịch Nghỉ Lễ 2026";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+<div class="festive-container">
+    <div class="container py-5 festive-font position-relative" style="z-index: 1;">
+
+        @* --- Header --- *@
+        <div class="custom-header animate__animated animate__fadeInDown">
+            <div class="d-flex align-items-center">
+                <div class="year-badge">2026</div>
+                <div class="ml-3">
+                    <h2 class="title-text">LỊCH NGHỈ LỄ BÍNH NGỌ</h2>
+                    <p class="subtitle-text">Hệ thống quản lý ngày lễ quốc gia</p>
+                </div>
+            </div>
+            <a href="@Url.Action("Create")" class="btn-gold">
+                <i class="fas fa-plus-circle mr-2"></i> THÊM NGÀY MỚI
+            </a>
+        </div>
+
+        @* --- Bảng dữ liệu --- *@
+        <div class="glass-body animate__animated animate__fadeInUp">
+            <div class="table-responsive">
+                <table class="table table-borderless custom-table">
+                    <thead>
+                        <tr class="text-muted small text-uppercase">
+                            <th class="text-center" style="letter-spacing: 1px;">Thời gian</th>
+                            <th style="letter-spacing: 1px;">Tên ngày lễ</th>
+                            <th class="text-center" style="letter-spacing: 1px;">Trạng thái</th>
+                            <th class="text-right pr-5" style="letter-spacing: 1px;">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            var isTet = item.TEN_NGAYLE.Contains("Tết");
+                         
+                            string safeId = item.NGAY.ToString("ddMMyyyy");
+
+                            <tr class="holiday-item" onclick="celebrate(this)">
+                                <td class="text-center" width="140">
+                                    <div class="calendar-card @(isTet ? "tet-theme" : "")">
+                                        <span class="month">THÁNG @item.NGAY.ToString("MM")</span>
+                                        <span class="day">@item.NGAY.ToString("dd")</span>
+                                    </div>
+                                </td>
+                                <td class="align-middle">
+                                    <h5 class="holiday-name">@item.TEN_NGAYLE</h5>
+                                    <span class="type-label @(isTet ? "text-danger" : "text-warning")">
+                                        <i class="fas @(isTet ? "fa-firecrackers" : "fa-calendar-check") mr-1"></i> Nghỉ chính thức
+                                    </span>
+                                </td>
+                                <td class="text-center align-middle">
+                                    <div class="icon-circle shadow-sm">
+                                        @if (isTet)
+                                        {<i class="fas fa-dragon text-danger fa-beat"></i> }
+                                        else
+                                        { <i class="fas fa-star text-warning fa-spin-hover"></i>}
+                                    </div>
+                                </td>
+                                <td class="text-right align-middle pr-5">
+                                    <div class="action-btns">
+                                     
+                                        <a href="@Url.Action("Edit", new { id = safeId })" class="btn-action edit">
+                                            <i class="fas fa-pencil-alt"></i>
+                                        </a>
+
+                                 
+                                        <a href="@Url.Action("Details", new { id = safeId })" class="btn-action view" title="Chi tiết">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+
+                                        <a href="@Url.Action("Delete", new { id = safeId })" class="btn-action delete" title="Xóa">
+                                            <i class="fas fa-trash-alt"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* NỀN TỔNG THỂ */
+    .festive-container {
+        min-height: 100vh;
+        background-color: #7a0000;
+        position: relative;
+        overflow-x: hidden;
+    }
+
+    .festive-container::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: url('@Url.Content("~/Content/Images/background.jpg")');
+        background-size: cover;
+        background-position: center;
+        opacity: 1;
+        z-index: 0;
+    }
+
+    .festive-font { font-family: 'Lexend', sans-serif; }
+
+    /* HEADER STYLE */
+    .custom-header {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        padding: 20px 40px;
+        border-radius: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        border-bottom: 4px solid #ffcc00;
+    }
+
+    .year-badge { background: #d41414; color: #fff; padding: 4px 18px; border-radius: 8px; font-weight: bold; font-size: 1.4rem; box-shadow: 2px 2px 0 #ffcc00; }
+    .title-text { color: #d41414; font-weight: 800; margin: 0; font-size: 1.6rem; text-shadow: 1px 1px 0 rgba(0,0,0,0.05); }
+    .subtitle-text { margin: 0; color: #666; font-size: 0.9rem; font-weight: 300; }
+
+    .btn-gold {
+        background: linear-gradient(135deg, #d41414 0%, #ff8c00 100%);
+        color: white !important;
+        padding: 10px 22px;
+        border-radius: 10px;
+        font-weight: 600;
+        transition: 0.4s ease;
+        text-decoration: none !important;
+        border: 1px solid rgba(255,204,0,0.5);
+    }
+    .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.3); filter: brightness(1.1); }
+
+    /* TABLE & CARD STYLE */
+    .glass-body {
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 25px;
+        box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        border: 1px solid rgba(255,255,255,0.4);
+        position: relative;
+    }
+
+    .holiday-item {
+        background: #fff;
+        border-radius: 12px;
+        transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        margin-bottom: 12px;
+        border: 1px solid #f0f0f0;
+        cursor: pointer;
+    }
+    .holiday-item:hover { transform: scale(1.02); box-shadow: 0 8px 25px rgba(212, 20, 20, 0.1); border-color: #ffd700; }
+
+    .calendar-card {
+        background: #fdfdfd;
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid #eee;
+        display: inline-block;
+        width: 80px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    .calendar-card .month { display: block; background: #555; color: white; font-size: 10px; padding: 3px 0; font-weight: 600; }
+    .calendar-card .day { display: block; font-size: 24px; font-weight: 800; color: #222; padding: 6px 0; }
+    .calendar-card.tet-theme { border-color: #d41414; }
+    .calendar-card.tet-theme .month { background: #d41414; }
+
+    .holiday-name { color: #d41414; font-weight: 700; margin-bottom: 3px; font-size: 1.15rem; }
+    .type-label { font-size: 0.75rem; font-weight: 500; text-transform: uppercase; }
+
+    .icon-circle { width: 42px; height: 42px; background: #fffcf0; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: auto; border: 1px solid #ffeeba; }
+
+    /* ACTION BUTTONS */
+    .btn-action {
+        width: 36px; height: 36px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center;
+        margin-left: 6px; transition: 0.3s; color: white;
+        text-decoration: none !important; 
+    }
+    .btn-action.edit { background: #f39c12; }
+    .btn-action.view { background: #3498db; }
+    .btn-action.delete { background: #e74c3c; }
+    .btn-action:hover { transform: translateY(-3px); filter: contrast(1.2); color: white; }
+
+    /* HIỆU ỨNG NGÔI SAO TRÊN BẢNG */
+    .glass-body::after {
+        content: "✨";
+        position: absolute;
+        top: -10px;
+        right: 20px;
+        font-size: 25px;
+        animation: rotateStar 3s linear infinite;
+    }
+
+    @@keyframes rotateStar {
+        from { transform: rotate(0deg) scale(1); opacity: 1; }
+        50% { transform: rotate(180deg) scale(1.5); opacity: 0.5; }
+        to { transform: rotate(360deg) scale(1); opacity: 1; }
+    }
+</style>
+
+<script>
+    function celebrate(row) {
+        confetti({
+            particleCount: 100,
+            spread: 60,
+            origin: { y: 0.7 },
+            colors: ['#FFD700', '#D41414', '#FFFFFF', '#FF8C00']
+        });
+    }
+</script>

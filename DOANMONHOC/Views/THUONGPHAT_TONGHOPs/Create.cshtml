@@ -1,0 +1,106 @@
+﻿@model DOANMONHOC.Models.THUONGPHAT_TONGHOP
+
+@{
+    ViewBag.Title = "Thêm mới Thưởng/Phạt";
+}
+
+<div class="container py-4">
+    <div class="card shadow border-0" style="border-radius: 15px;">
+        <div class="card-header bg-primary text-white p-3" style="border-radius: 15px 15px 0 0;">
+            <h4 class="mb-0"><i class="fas fa-plus-circle me-2"></i>Thêm mới Thưởng/Phạt</h4>
+        </div>
+
+        <div class="card-body p-4">
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="form-horizontal">
+                    <p class="text-muted mb-4 border-bottom pb-2">Vui lòng nhập đầy đủ thông tin bên dưới để hệ thống tính vào bảng lương.</p>
+
+                    @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+
+                    <div class="row">
+                        @* 1. Chọn nhân viên *@
+                        <div class="col-md-6 mb-3">
+                            <label class="fw-bold mb-1">Nhân viên <span class="text-danger">*</span></label>
+                            @Html.DropDownList("MANV", null, "-- Chọn nhân viên --", htmlAttributes: new { @class = "form-select border-primary" })
+                            @Html.ValidationMessageFor(model => model.MANV, "", new { @class = "text-danger small" })
+                        </div>
+
+                        @* 2. Chọn Loại *@
+                        <div class="col-md-6 mb-3">
+                            <label class="fw-bold mb-1">Loại hình <span class="text-danger">*</span></label>
+                            @Html.DropDownListFor(model => model.LOAI, new List<SelectListItem>
+                            {
+                                new SelectListItem { Text = "Thưởng", Value = "Thưởng" },
+                                new SelectListItem { Text = "Phạt", Value = "Phạt" }
+                            }, "-- Chọn loại hình --", new { @class = "form-select border-primary" })
+                            @Html.ValidationMessageFor(model => model.LOAI, "", new { @class = "text-danger small" })
+                        </div>
+
+                        @* 3. Số tiền *@
+                        <div class="col-md-6 mb-3">
+                            <label class="fw-bold mb-1">Số tiền (VNĐ) <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                @Html.EditorFor(model => model.SOTIEN, new { htmlAttributes = new { @class = "form-control", type = "number", placeholder = "Ví dụ: 500000000" } })
+                                <span class="input-group-text bg-light">đ</span>
+                            </div>
+                            @Html.ValidationMessageFor(model => model.SOTIEN, "", new { @class = "text-danger small" })
+                        </div>
+
+                        @* 4. Ngày áp dụng *@
+                        <div class="col-md-6 mb-3">
+                            <label class="fw-bold mb-1">Ngày áp dụng <span class="text-danger">*</span></label>
+                            @Html.TextBoxFor(model => model.NGAY_APDUNG, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+                            @Html.ValidationMessageFor(model => model.NGAY_APDUNG, "", new { @class = "text-danger small" })
+                            <small class="text-info"><i class="fas fa-info-circle me-1"></i>Sẽ tính vào lương của tháng này.</small>
+                        </div>
+
+                        @* 5. Lý do *@
+                        <div class="col-md-12 mb-3">
+                            <label class="fw-bold mb-1">Lý do / Nội dung</label>
+                            @Html.EditorFor(model => model.LYDO, new { htmlAttributes = new { @class = "form-control", placeholder = "Ví dụ: Thưởng dự án ABC..." } })
+                            @Html.ValidationMessageFor(model => model.LYDO, "", new { @class = "text-danger small" })
+                        </div>
+
+                        @* 6. Ghi chú *@
+                        <div class="col-md-12 mb-4">
+                            <label class="fw-bold mb-1">Ghi chú thêm</label>
+                            @Html.TextAreaFor(model => model.GHICHU, new { @class = "form-control", rows = "2", placeholder = "Thông tin bổ sung nếu có..." })
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2">
+                        <a href="@Url.Action("Index")" class="btn btn-outline-secondary px-4">
+                            <i class="fas fa-times me-1"></i>Hủy bỏ
+                        </a>
+                        <button type="submit" class="btn btn-primary px-5 shadow-sm">
+                            <i class="fas fa-save me-1"></i>Lưu bản ghi
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    .form-select, .form-control {
+        border-radius: 8px;
+        padding: 10px;
+    }
+
+        .form-select:focus, .form-control:focus {
+            border-color: #4e73df;
+            box-shadow: 0 0 0 0.2rem rgba(78, 115, 223, 0.25);
+        }
+
+    .fw-bold {
+        color: #4a5568;
+    }
+</style>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

@@ -1,0 +1,89 @@
+﻿@model DOANMONHOC.Models.VITRITUYENDUNG
+@{
+    ViewBag.Title = "Tạo vị trí mới";
+}
+
+<div class="container mt-4">
+    <h2>Tạo vị trí tuyển dụng mới</h2>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-horizontal">
+            <h4>Thông tin vị trí</h4>
+            <hr />
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.MAVT, "Mã vị trí", htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @* QUAN TRỌNG: Phải có id="txtMaVT" *@
+                    @Html.EditorFor(model => model.MAVT, new { htmlAttributes = new { @class = "form-control", @id = "txtMaVT" } })
+                    @Html.ValidationMessageFor(model => model.MAVT, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.TENVT, "Vị trí chức vụ", htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @* QUAN TRỌNG: Phải có id="dropdownChucVu" *@
+                    @Html.DropDownListFor(model => model.TENVT, (IEnumerable<SelectListItem>)ViewBag.MA_CHUCVU, "-- Chọn chức vụ --", new { @class = "form-control", @id = "dropdownChucVu" })
+                    @Html.ValidationMessageFor(model => model.TENVT, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            @* Các trường khác giữ nguyên... *@
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.YEUCAU, "Yêu cầu kỹ năng", htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @* QUAN TRỌNG: Phải có id="YEUCAU" *@
+                    @Html.TextAreaFor(model => model.YEUCAU, new { @class = "form-control", @rows = "5", @id = "YEUCAU" })
+                    @Html.ValidationMessageFor(model => model.YEUCAU, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="col-md-offset-2 col-md-10">
+                    <input type="submit" value="Tạo mới" class="btn btn-primary" />
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script>
+        $(document).ready(function () {
+            // Khi thay đổi dropdown chức vụ
+            $('#dropdownChucVu').change(function () {
+                var tenCV = $(this).val();
+                if (tenCV) {
+                    // 1. Tự động sinh Mã Vị Trí (VD: Kỹ sư -> KS + số)
+                    var match = tenCV.match(/\b(\w)/g);
+                    var codePrefix = match ? match.join('').toUpperCase() : "VT";
+                    var randomNum = Math.floor(100 + Math.random() * 900);
+                    $('#txtMaVT').val(codePrefix + randomNum);
+
+                    // 2. LOGIC ÁP THẲNG YÊU CẦU
+                    var yeuCauText = "";
+                    if (tenCV.includes("Kỹ sư")) {
+                        yeuCauText = "- Tốt nghiệp ĐH chuyên ngành kỹ thuật.\n- Có chứng chỉ hành nghề giám sát.\n- Tối thiểu 3 năm kinh nghiệm.";
+                    } else if (tenCV.includes("Giám đốc") || tenCV.includes("Trưởng phòng")) {
+                        yeuCauText = "- Kỹ năng quản lý và điều hành dự án.\n- Tiếng Anh chuyên ngành tốt.\n- Kinh nghiệm quản lý > 5 năm.";
+                    } else if (tenCV.includes("Nhân viên") || tenCV.includes("Hành chính")) {
+                        yeuCauText = "- Thành thạo tin học văn phòng.\n- Kỹ năng giao tiếp tốt.\n- Chịu được áp lực công việc cao.";
+                    } else {
+                        yeuCauText = "Kỹ năng chuyên môn theo quy định của công ty.";
+                    }
+
+                    // Điền vào ô TextArea
+                    $('#YEUCAU').val(yeuCauText);
+                }
+            });
+        });
+    </script>
+}

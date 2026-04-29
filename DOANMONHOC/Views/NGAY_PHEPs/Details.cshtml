@@ -1,0 +1,82 @@
+﻿@model DOANMONHOC.Models.NGAY_PHEP
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>NGAY_PHEP</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.LOAI)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.LOAI)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.NGAY_BATDAU)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.NGAY_BATDAU)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.NGAY_KETTHUC)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.NGAY_KETTHUC)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.SOGIO)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.SOGIO)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.LYDO)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.LYDO)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.TRANGTHAI)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TRANGTHAI)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.NGAYTAO)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.NGAYTAO)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.NHANVIEN.HOTEN)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.NHANVIEN.HOTEN)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.MAPHEP }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

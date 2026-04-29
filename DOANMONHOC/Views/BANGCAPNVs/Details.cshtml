@@ -1,0 +1,42 @@
+﻿@model DOANMONHOC.Models.BANGCAPNV
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>BANGCAPNV</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.NGAYCAP)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.NGAYCAP)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.BANGCAP.TENBC)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.BANGCAP.TENBC)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.NHANVIEN.HOTEN)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.NHANVIEN.HOTEN)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new {  }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

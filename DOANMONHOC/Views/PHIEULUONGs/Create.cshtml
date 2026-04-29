@@ -1,0 +1,174 @@
+﻿@model DOANMONHOC.Models.PHIEULUONG
+
+@{
+    ViewBag.Title = "Lập Phiếu Lương Mới";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="card border-primary shadow">
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <h4 class="mb-0"><i class="fas fa-money-check-alt me-2"></i>LẬP PHIẾU LƯƠNG MỚI</h4>
+                <span class="badge bg-light text-primary" id="txtSoGioNghi">Nghỉ: 0 giờ</span>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    @* --- CỘT TRÁI: THÔNG TIN CHUNG --- *@
+                    <div class="col-md-6 border-end">
+                        <h5 class="text-info mb-3">Thông tin chung</h5>
+                        <hr />
+                        <div class="form-group mb-3">
+                            <label class="fw-bold">Mã phiếu lương</label>
+                            <input type="text" name="MAPHIEU" value="@ViewBag.AutoMaPhieu" class="form-control bg-light fw-bold text-primary" readonly />
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label class="fw-bold">Chọn Nhân viên</label>
+                            @Html.DropDownList("MANV", null, "-- Chọn nhân viên --", htmlAttributes: new { @class = "form-select select2", @id = "MANV", @required = "required" })
+                        </div>
+
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="fw-bold">Tháng</label>
+                                <input type="number" id="THANG" name="THANG" class="form-control" min="1" max="12" value="@DateTime.Now.Month" />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="fw-bold">Năm</label>
+                                <input type="number" id="NAM" name="NAM" class="form-control" value="@DateTime.Now.Year" />
+                            </div>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            <label class="fw-bold">Ngày lập phiếu</label>
+                            <input type="date" name="NGAYLAP" class="form-control" value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+                        </div>
+                    </div>
+
+                    @* --- CỘT PHẢI: CHI TIẾT LƯƠNG --- *@
+                    <div class="col-md-6">
+                        <h5 class="text-info mb-3">Chi tiết lương (VNĐ)</h5>
+                        <hr />
+                        <div class="row mb-2">
+                            <div class="col-md-6">
+                                <label class="text-success fw-bold">Lương cơ bản</label>
+                                @Html.EditorFor(model => model.LUONGCB, new { htmlAttributes = new { @class = "form-control", @id = "LUONGCB" } })
+                            </div>
+                            <div class="col-md-6">
+                                <label class="fw-bold">Phụ cấp chức vụ</label>
+                                @Html.EditorFor(model => model.TONGPHUCAP, new { htmlAttributes = new { @class = "form-control bg-light", @id = "TONGPHUCAP", @readonly = "readonly" } })
+                            </div>
+                        </div>
+
+                        <div class="row mb-2">
+                            <div class="col-md-6">
+                                <label class="text-primary fw-bold">Tổng Thưởng (+)</label>
+                                @Html.EditorFor(model => model.TONGTHUONG, new { htmlAttributes = new { @class = "form-control bg-light", @id = "TONGTHUONG", @readonly = "readonly" } })
+                            </div>
+                            <div class="col-md-6">
+                                <label class="text-danger fw-bold">Tổng Phạt (-)</label>
+                                @Html.EditorFor(model => model.TONGPHAT, new { htmlAttributes = new { @class = "form-control bg-light", @id = "TONGPHAT", @readonly = "readonly" } })
+                            </div>
+                        </div>
+
+                        <div class="row mb-2">
+                            <div class="col-md-6">
+                                <label class="fw-bold">Khấu trừ (10% Thuế)</label>
+                                @Html.EditorFor(model => model.KHAUTRU, new { htmlAttributes = new { @class = "form-control bg-light", @id = "KHAUTRU", @readonly = "readonly" } })
+                            </div>
+                            <div class="col-md-6">
+                                <label class="fw-bold">Trạng thái</label>
+                                @Html.DropDownListFor(model => model.TRANGTHAI, new List<SelectListItem> {
+                                    new SelectListItem { Text = "Chưa thanh toán", Value = "Chưa thanh toán", Selected = true },
+                                    new SelectListItem { Text = "Đã thanh toán", Value = "Đã thanh toán" }
+                                }, new { @class = "form-select" })
+                            </div>
+                        </div>
+
+                        <div class="mt-4 p-3 bg-dark text-white border rounded shadow-sm">
+                            <h5 class="text-warning fw-bold">TỔNG LƯƠNG THỰC LĨNH</h5>
+                            <input type="text" id="TONGLUONG_DISPLAY" class="form-control form-control-lg text-warning fw-bold bg-transparent border-0" style="font-size: 2rem;" readonly value="0 VNĐ" />
+                            @Html.HiddenFor(model => model.TONGLUONG, new { @id = "TONGLUONG" })
+                            <small class="text-light opacity-75 mt-1 d-block italic">* Số tiền thực nhận sau khi đã trừ thuế và phạt nghỉ không phép.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer bg-white py-3 text-center">
+                <button type="submit" class="btn btn-success btn-lg px-5 shadow-sm">
+                    <i class="fas fa-save me-2"></i>Lưu & In Phiếu Lương
+                </button>
+                <a href="@Url.Action("Index")" class="btn btn-outline-secondary btn-lg px-4 ms-2">Hủy bỏ</a>
+            </div>
+        </div>
+    }
+</div>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            function formatMoney(num) {
+                return num.toLocaleString('it-IT', { style: 'currency', currency: 'VND' });
+            }
+
+            function loadPhieuLuongData() {
+                var maNV = $("#MANV").val();
+                var thang = $("#THANG").val();
+                var nam = $("#NAM").val();
+
+                if (maNV && thang && nam) {
+                    $.ajax({
+                        url: '@Url.Action("GetNhanVienInfo", "PHIEULUONGs")',
+                        type: 'GET',
+                        data: { manv: maNV, thang: thang, nam: nam },
+                        success: function (data) {
+                            if (data.success) {
+                                $("#LUONGCB").val(data.luongcb || 0);
+                                $("#TONGPHUCAP").val(data.phucap || 0);
+                                $("#TONGTHUONG").val(data.tongThuong || 0);
+                                $("#TONGPHAT").val(data.tongPhat || 0);
+
+                                $("#ghiChuDetail").text(data.ghiChuPhat);
+                                var gioNghi = data.soGioNghi !== undefined ? data.soGioNghi : (data.SoGioNghi !== undefined ? data.SoGioNghi : 0);
+                                $("#txtSoGioNghi").text("Nghỉ: " + gioNghi + " giờ");
+
+                                tinhToanTaiCho();
+                            } else {
+                                resetFields();
+                            }
+                        }
+                    });
+                }
+            }
+
+            $("#MANV, #THANG, #NAM").on("change", loadPhieuLuongData);
+            $("#LUONGCB").on("input", tinhToanTaiCho);
+
+            function tinhToanTaiCho() {
+                var luongCB = parseFloat($("#LUONGCB").val()) || 0;
+                var phuCap = parseFloat($("#TONGPHUCAP").val()) || 0;
+                var thuong = parseFloat($("#TONGTHUONG").val()) || 0;
+                var phat = parseFloat($("#TONGPHAT").val()) || 0;
+
+                // 1. Tính thuế khấu trừ 10% trên Thu nhập gộp (Lương + Phụ cấp + Thưởng)
+                var tongGop = luongCB + phuCap + thuong;
+                var khauTru = Math.round(tongGop * 0.1);
+                $("#KHAUTRU").val(khauTru);
+
+                // 2. Tính thực lĩnh
+                var thucLinh = tongGop - phat - khauTru;
+                $("#TONGLUONG").val(Math.round(thucLinh));
+                $("#TONGLUONG_DISPLAY").val(formatMoney(Math.round(thucLinh)));
+            }
+
+            function resetFields() {
+                $("#LUONGCB, #TONGPHUCAP, #TONGTHUONG, #TONGPHAT, #KHAUTRU, #TONGLUONG").val(0);
+                $("#TONGLUONG_DISPLAY").val("0 VNĐ");
+                $("#txtSoGioNghi").text("Nghỉ: 0 giờ");
+            }
+        });
+    </script>
+}

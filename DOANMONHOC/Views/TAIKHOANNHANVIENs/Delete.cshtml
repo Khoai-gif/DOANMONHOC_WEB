@@ -1,0 +1,48 @@
+﻿@model DOANMONHOC.Models.TAIKHOANNHANVIEN
+
+@{
+    ViewBag.Title = "Xóa tài khoản";
+}
+
+<h2 style="margin-top:20px; color: #ef4444;">⚠️ Xác nhận xóa tài khoản</h2>
+
+<div style="background: #fff; padding: 25px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+    <h3 class="text-danger">Ông có chắc chắn muốn xóa tài khoản này không?</h3>
+    <p style="color: #64748b;">Hành động này không thể hoàn tác sau khi thực hiện.</p>
+    <hr />
+
+    <dl class="dl-horizontal">
+        <dt>👤 Tên đăng nhập</dt>
+        <dd><strong>@Html.DisplayFor(model => model.TENDANGNHAP)</strong></dd>
+
+        <dt>🆔 Chủ sở hữu</dt>
+        <dd>@Html.DisplayFor(model => model.NHANVIEN.HOTEN)</dd>
+
+        <dt>🛡️ Quyền hạn</dt>
+        <dd>
+            @if (Model.QUYEN == "Admin")
+            {
+                <span class="label label-danger">Admin</span>
+            }
+            else
+            {
+                <span class="label label-info">User</span>
+            }
+        </dd>
+
+        <dt>🔑 Mật khẩu</dt>
+        <dd>•••••••• (Đã ẩn vì bảo mật)</dd>
+    </dl>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color" style="margin-top: 20px;">
+            <button type="submit" class="btn btn-danger" style="padding: 10px 25px; border-radius: 8px;">
+                🗑️ Xác nhận xóa vĩnh viễn
+            </button>
+            @Html.ActionLink("⬅️ Hủy và quay lại", "Index", null, new { @class = "btn btn-default", style = "margin-left:10px;" })
+        </div>
+    }
+</div>

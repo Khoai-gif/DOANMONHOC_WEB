@@ -1,0 +1,95 @@
+﻿@model DOANMONHOC.Models.UNGVIEN
+@{
+    ViewBag.Title = "Thêm mới Ứng viên";
+}
+
+<div class="container mt-4">
+    <h2>Thêm hồ sơ Ứng viên mới</h2>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-horizontal">
+            <h4>Thông tin chi tiết</h4>
+            <hr />
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.MAUV, "Mã ứng viên", htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.MAUV, new { htmlAttributes = new { @class = "form-control", @placeholder = "VD: UV001" } })
+                    @Html.ValidationMessageFor(model => model.MAUV, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.HOTEN, "Họ tên", htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.HOTEN, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.HOTEN, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.SDT, "Số điện thoại", htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.SDT, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.SDT, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.EMAIL, "Email", htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.EMAIL, new { htmlAttributes = new { @class = "form-control", @type = "email" } })
+                    @Html.ValidationMessageFor(model => model.EMAIL, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.NGAYNOP, "Ngày nộp hồ sơ", htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.EditorFor(model => model.NGAYNOP, new { htmlAttributes = new { @class = "form-control", @type = "date" } })
+                    @Html.ValidationMessageFor(model => model.NGAYNOP, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.MAVT, "Vị trí tuyển dụng", htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.DropDownList("MAVT", null, "-- Chọn vị trí --", htmlAttributes: new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.MAVT, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            @* --- ĐOẠN DROP LIST TRẠNG THÁI ÔNG CẦN ĐÂY --- *@
+            <div class="form-group">
+                @Html.LabelFor(model => model.TRANGTHAI, "Trạng thái hồ sơ", htmlAttributes: new { @class = "control-label col-md-2" })
+                <div class="col-md-10">
+                    @Html.DropDownListFor(model => model.TRANGTHAI, new List<SelectListItem>
+                    {
+                     
+                        new SelectListItem { Text = "Chưa phỏng vấn", Value = "Chưa phỏng vấn" },
+                        new SelectListItem { Text = "Đã phỏng vấn", Value = "Đã phỏng vấn" },
+                       
+                    }, "-- Chọn trạng thái --", new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.TRANGTHAI, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="col-md-offset-2 col-md-10">
+                    <button type="submit" class="btn btn-primary">
+                        Tạo hồ sơ
+                    </button>
+                    @Html.ActionLink("Quay lại", "Index", null, new { @class = "btn btn-default" })
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

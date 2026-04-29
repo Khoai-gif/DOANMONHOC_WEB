@@ -1,0 +1,82 @@
+﻿
+@model DOANMONHOC.Models.V_HOPDONG_TONGHOP
+
+@{
+    ViewBag.Title = "Xóa Hợp Đồng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow border-0" style="border-radius: 15px; overflow: hidden;">
+                <div class="card-header bg-danger text-white py-3 text-center">
+                    <h4 class="mb-0"><i class="fas fa-exclamation-triangle mr-2"></i> XÁC NHẬN XÓA HỢP ĐỒNG</h4>
+                </div>
+
+                <div class="card-body p-4 text-center">
+                    <h5 class="text-muted mb-4">Bạn có chắc chắn muốn xóa vĩnh viễn hợp đồng này không? Hành động này không thể hoàn tác.</h5>
+
+                    <div class="alert alert-light border p-3 mb-4 d-inline-block w-100" style="background: #fffafa;">
+                        <div class="row align-items-center text-left">
+                            <div class="col-md-3 text-center">
+                                <img src="@Url.Content("~/Content/Images/" + Model.MANV + ".jpg")"
+                                     class="rounded-circle border"
+                                     style="width: 80px; height: 80px; object-fit: cover;"
+                                     onerror="this.src='@Url.Content("~/Content/Images/user-default.png")'" />
+                            </div>
+                            <div class="col-md-9">
+                                <h6 class="font-weight-bold text-dark mb-1">@Model.HOTEN (@Model.MANV)</h6>
+                                <p class="mb-1 text-primary">Mã HĐ: <strong>@Model.MAHD</strong></p>
+                                <p class="mb-0 small text-muted">Loại hợp đồng: @Model.LOAIHD</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row text-left">
+                        <div class="col-6">
+                            <p class="mb-1 text-muted small">Ngày ký</p>
+                            <p class="font-weight-bold">@(Model.NGAYKY.HasValue ? Model.NGAYKY.Value.ToString("dd/MM/yyyy") : "---")</p>
+                        </div>
+                        <div class="col-6">
+                            <p class="mb-1 text-muted small">Ngày hết hạn</p>
+                            <p class="font-weight-bold">@(Model.NGAYHETHAN.HasValue ? Model.NGAYHETHAN.Value.ToString("dd/MM/yyyy") : "Vô thời hạn")</p>
+                        </div>
+                        <div class="col-12 mt-2">
+                            <p class="mb-1 text-muted small">Lương thỏa thuận</p>
+                            <p class="text-danger font-weight-bold h5">@string.Format("{0:N0}", Model.LUONGTHOATHUAN) VNĐ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-footer bg-light text-center py-3">
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <a href="@Url.Action("Index")" class="btn btn-secondary rounded-pill px-4 mr-2">
+                            <i class="fas fa-times mr-1"></i> Hủy bỏ
+                        </a>
+                        <button type="submit" class="btn btn-danger rounded-pill px-4 shadow-sm">
+                            <i class="fas fa-trash-alt mr-1"></i> Xác nhận xóa
+                        </button>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card {
+        border: 2px solid #ff000014 !important;
+    }
+
+    .btn {
+        transition: all 0.2s;
+    }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+</style>

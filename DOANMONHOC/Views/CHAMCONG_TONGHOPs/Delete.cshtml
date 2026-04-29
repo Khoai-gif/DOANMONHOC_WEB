@@ -1,0 +1,144 @@
+﻿@model DOANMONHOC.Models.CHAMCONG_TONGHOP
+
+@{
+    ViewBag.Title = "Delete";
+}
+
+<h2>Delete</h2>
+
+<h3>Xóa k bạn ?</h3>
+<div>
+    <h4>CHAMCONG_TONGHOP</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.NGAY)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.NGAY)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.GHICHU)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.GHICHU)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.GIOVAO)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.GIOVAO)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.GIORA)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.GIORA)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.SOGIOCONG)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.SOGIOCONG)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.GIOOT)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.GIOOT)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.LOAIBS)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.LOAIBS)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.GIOVAO_BS)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.GIOVAO_BS)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.GIORA_BS)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.GIORA_BS)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.SOGIOCONG_BS)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.SOGIOCONG_BS)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.TRANGTHAI)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TRANGTHAI)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.MADD)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.MADD)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.TENDIADIEM)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TENDIADIEM)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.DIACHI)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.DIACHI)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.NHANVIEN.HOTEN)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.NHANVIEN.HOTEN)
+        </dd>
+
+    </dl>
+
+    @using (Html.BeginForm()) {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color">
+            <input type="submit" value="Delete" class="btn btn-default" /> |
+            @Html.ActionLink("Back to List", "Index")
+        </div>
+    }
+</div>

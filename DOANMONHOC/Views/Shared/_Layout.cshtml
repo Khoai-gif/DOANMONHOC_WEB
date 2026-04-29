@@ -1,0 +1,462 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - HRM Admin</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #3498db;
+            --bg: #f8f9fa;
+            --icon-red: #e74c3c;
+        }
+
+        body {
+            background-color: var(--bg);
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background-color: var(--primary) !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            color: #fff !important;
+        }
+
+        .dropdown-menu {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            padding: 10px;
+        }
+
+        .dropdown-item {
+            border-radius: 5px;
+            padding: 8px 20px;
+            transition: 0.2s;
+        }
+
+            .dropdown-item:hover {
+                background: #e9ecef;
+                transform: translateX(5px);
+                color: var(--accent);
+            }
+
+        .main-content {
+            background: #fff;
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 0 25px rgba(0,0,0,0.05);
+            flex: 1;
+        }
+
+        .role-badge {
+            font-size: 0.7rem;
+            padding: 2px 8px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.2);
+            margin-left: 5px;
+        }
+
+        /* Footer Styles */
+        .new-footer {
+            background-color: #ffffff;
+            border-top: 1px solid #ddd;
+            padding: 40px 0 20px 0;
+            margin-top: 50px;
+            color: #555;
+        }
+
+        .footer-title {
+            color: var(--primary);
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            font-size: 1.1rem;
+        }
+
+        .info-link {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            text-decoration: none !important;
+            color: #555 !important;
+            font-size: 14px;
+        }
+
+            .info-link i {
+                width: 32px;
+                height: 32px;
+                background: #fdf2f1;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-right: 12px;
+                color: var(--icon-red);
+                border: 1px solid #feeae8;
+                flex-shrink: 0;
+            }
+
+        .map-container {
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #eee;
+        }
+
+        .copyright {
+            border-top: 1px solid #eee;
+            margin-top: 30px;
+            padding-top: 20px;
+            font-size: 13px;
+        }
+
+        /* --- Nút Back to Top --- */
+        #backToTop {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: none;
+            z-index: 99;
+            width: 45px;
+            height: 45px;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+
+            #backToTop:hover {
+                background-color: var(--primary);
+                transform: translateY(-5px);
+            }
+
+        /* --- CSS CHO CHATBOX GEMINI --- */
+        #gemini-chat-container {
+            position: fixed;
+            bottom: 85px; 
+            right: 20px;
+            width: 350px;
+            z-index: 1000;
+            display: none;
+        }
+
+        .chat-card {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        #chat-content {
+            height: 350px;
+            overflow-y: auto;
+            background: #fff;
+            padding: 15px;
+        }
+
+        .msg-ai {
+            background: #f1f3f4;
+            border-radius: 10px;
+            padding: 8px 12px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: #333;
+            width: fit-content;
+            max-width: 90%;
+        }
+
+        .msg-user {
+            background: var(--accent);
+            color: #fff;
+            border-radius: 10px;
+            padding: 8px 12px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            width: fit-content;
+            max-width: 90%;
+            margin-left: auto;
+        }
+
+        #btn-open-chat {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 55px;
+            height: 55px;
+            background: #27ae60;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 999;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+
+            #btn-open-chat:hover {
+                transform: scale(1.1);
+                background: #2ecc71;
+            }
+    </style>
+</head>
+<body>
+    @* Nút nhảy lên đầu trang *@
+    <button id="backToTop" title="Lên đầu trang">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    @* Nút mở Chat *@
+    <div id="btn-open-chat">
+        <i class="fas fa-comment-dots fa-lg"></i>
+    </div>
+
+    @* Khung Chatbox *@
+    <div id="gemini-chat-container">
+        <div class="card chat-card border-0">
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <span><i class="fas fa-robot mr-2"></i> Trợ lý AI HRM</span>
+                <button type="button" class="btn btn-sm text-white" id="btn-close-chat">&times;</button>
+            </div>
+            <div id="chat-content" class="card-body">
+                <div class="msg-ai">Chào <strong>@Session["HoTen"]</strong>! Tôi có thể giúp gì cho bạn về hệ thống nhân sự?</div>
+            </div>
+            <div class="card-footer bg-white border-top">
+                <div class="input-group">
+                    <input type="text" id="chat-input" class="form-control" placeholder="Hỏi tôi bất cứ điều gì...">
+                    <div class="input-group-append">
+                        <button class="btn btn-primary" id="btn-send"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="@Url.Action("Index", "Home")">QUẢN TRỊ NHÂN SỰ</a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item"><a class="nav-link" href="@Url.Action("Index", "Home")"><i class="fas fa-home"></i> Trang chủ</a></li>
+
+                    @if (Session["Role"] != null)
+                    {
+                        bool isAdmin = Session["Role"].ToString().Equals("Admin", StringComparison.OrdinalIgnoreCase);
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown"><i class="fas fa-user-friends"></i> Nhân Sự</a>
+                            <div class="dropdown-menu shadow">
+                                @if (isAdmin)
+                                {
+                                    @Html.ActionLink("Danh sách Nhân Viên", "Index", "NHANVIENs", null, new { @class = "dropdown-item" })
+                                    @Html.ActionLink("Nhân Thân", "Index", "NHANTHANs", null, new { @class = "dropdown-item" })
+                                    @Html.ActionLink("Phòng Ban", "Index", "PHONGBANs", null, new { @class = "dropdown-item" })
+                                    @Html.ActionLink("Chức Vụ", "Index", "CHUCVUs", null, new { @class = "dropdown-item" })
+                                    @Html.ActionLink("Hợp Đồng", "Index", "HOPDONGs", null, new { @class = "dropdown-item" })
+                                    <div class="dropdown-divider"></div>
+                                    @Html.ActionLink("Quản lý Bảo Hiểm", "Index", "THONGTINBAOHIEMs", null, new { @class = "dropdown-item" })
+                                    @Html.ActionLink("Quản lý Sức Khỏe", "Index", "THONGTINSUCKHOEs", null, new { @class = "dropdown-item" })
+                                }
+                                else
+                                {
+                                    <a class="dropdown-item" href="@Url.Action("Details", "NHANVIENs", new { id = Session["MaNV"] })">Hồ sơ cá nhân</a>
+                                    <a class="dropdown-item" href="@Url.Action("Index", "PHONGBANs")">Phòng ban của tôi</a>
+                                    <a class="dropdown-item" href="@Url.Action("Index", "THONGTINBAOHIEMs", new { searchString = Session["MaNV"] })">Bảo hiểm của tôi</a>
+                                }
+                            </div>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown"><i class="fas fa-file-invoice-dollar"></i> Lương & Công</a>
+                            <div class="dropdown-menu shadow">
+                                @if (isAdmin)
+                                {
+                                    @Html.ActionLink("Tổng hợp Chấm Công", "Index", "CHAMCONG_TONGHOPs", null, new { @class = "dropdown-item" })
+                                    @Html.ActionLink("Lịch sử Thưởng Phạt", "Index", "THUONGPHAT_TONGHOPs", null, new { @class = "dropdown-item" })
+                                    @Html.ActionLink("Quản lý Bảng Lương", "Index", "LUONGS", null, new { @class = "dropdown-item" })
+                                    @Html.ActionLink("Quản lý Phiếu Lương", "Index", "PHIEULUONGs", null, new { @class = "dropdown-item" })
+                                    @Html.ActionLink("Quản lý Ngày Phép", "Index", "NGAY_PHEPs", null, new { @class = "dropdown-item" })
+                                }
+                                else
+                                {
+                                    <a class="dropdown-item" href="@Url.Action("Index", "CHAMCONG_TONGHOPs")">Chấm công của tôi</a>
+                                    <a class="dropdown-item" href="@Url.Action("Index", "PHIEULUONGs")">Phiếu lương của tôi</a>
+                                    <a class="dropdown-item" href="@Url.Action("Index", "LUONGS")">Bảng lương của tôi</a>
+                                    <a class="dropdown-item" href="@Url.Action("Index", "NGAY_PHEPs")">Ngày phép còn lại</a>
+                                }
+                            </div>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown"><i class="fas fa-user-plus"></i> Tuyển Dụng</a>
+                            <div class="dropdown-menu shadow">
+                                @Html.ActionLink("Vị Trí Tuyển Dụng", "Index", "VITRITUYENDUNGs", null, new { @class = "dropdown-item" })
+                                @if (isAdmin)
+                                {
+                                    @Html.ActionLink("Danh sách Ứng Viên", "Index", "UNGVIENs", null, new { @class = "dropdown-item" })
+                                    @Html.ActionLink("Kết Quả Phỏng Vấn", "Index", "KETQUA_PHONGVANs", null, new { @class = "dropdown-item" })
+                                }
+                            </div>
+                        </li>
+
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown"><i class="fas fa-cogs"></i> Hệ Thống</a>
+                            <div class="dropdown-menu shadow">
+                                @if (isAdmin)
+                                {
+                                    @Html.ActionLink("Tài Khoản Nhân Viên", "Index", "TAIKHOANNHANVIENs", null, new { @class = "dropdown-item" })
+                                    @Html.ActionLink("Audit Log", "Index", "AUDIT_LOGs", null, new { @class = "dropdown-item" })
+                                }
+                                @Html.ActionLink("Kỹ Năng", "Index", "KYNANGs", null, new { @class = "dropdown-item" })
+                                @Html.ActionLink("Ngày Lễ", "Index", "DANHMUC_NGAYLEs", null, new { @class = "dropdown-item" })
+                            </div>
+                        </li>
+                    }
+                </ul>
+                <ul class="navbar-nav ml-auto">
+                    @if (Session["HoTen"] != null)
+                    {
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle text-white font-weight-bold" href="#" data-toggle="dropdown">
+                                <i class="fas fa-user-circle mr-1"></i> @Session["HoTen"] <span class="role-badge">@Session["Role"]</span>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right shadow">
+                                <a class="dropdown-item" href="@Url.Action("Details", "NHANVIENs", new { id = Session["MaNV"] })">Hồ sơ cá nhân</a>
+                                <div class="dropdown-divider"></div>
+                                <a class="dropdown-item text-danger font-weight-bold" href="@Url.Action("Logout", "Account")">Đăng xuất</a>
+                            </div>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row px-md-4">
+            <div class="col-12 main-content">
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+
+    <footer class="new-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3 mb-4">
+                    <div class="footer-title">HRM Admin Panel</div>
+                    <p>Hệ thống quản trị nhân sự nội bộ giúp tối ưu hóa việc quản lý hồ sơ, chấm công và tuyển dụng cho doanh nghiệp.</p>
+                    <img src="/Content/Images/dmcapng.png" alt="DMCA Protected" />
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="footer-title">Thông tin liên hệ</div>
+                    <a href="#" class="info-link"><i class="fas fa-map-marker-alt"></i><span>Số 06, Trần Văn Ơn, Phú Hòa, Thủ Dầu Một</span></a>
+                    <a href="tel:0355232833" class="info-link"><i class="fas fa-phone-alt"></i><span>Hotline: 0355 232 833</span></a>
+                    <a href="mailto:support@hrm-tdmu.vn" class="info-link"><i class="fas fa-envelope"></i><span>support@hrm-tdmu.vn</span></a>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="footer-title">Kết nối</div>
+                    <a href="#" class="info-link"><i class="fab fa-facebook-messenger" style="color: #0084ff;"></i><span>Zalo: 0908632656</span></a>
+                    <a href="#" class="info-link"><i class="fab fa-youtube" style="color: #ff0000;"></i><span>Youtube Channel</span></a>
+                    <a href="#" class="info-link"><i class="fab fa-tiktok" style="color: #000;"></i><span>Tiktok HRM</span></a>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="footer-title">Vị trí</div>
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3916.746025064563!2d106.67439167448386!3d10.982548489179504!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3174d1192d6e3557%3A0xc604612338901b0c!2zVHLGsOG7nW5nIMSQ4bqhaSBo4buNYyBUaOG7pyBE4bqndSBN4buZdA!5e0!3m2!1svi!2svn!4v1710000000000!5m2!1svi!2svn"
+                                width="100%" height="150" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+            <div class="row copyright">
+                <div class="col-12 text-center">
+                    <p>© @DateTime.Now.Year - <strong>HRM System</strong>. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            // Logic cho nút Back to Top
+            $(window).scroll(function () {
+                if ($(this).scrollTop() > 100) {
+                    $('#backToTop').fadeIn();
+                } else {
+                    $('#backToTop').fadeOut();
+                }
+            });
+
+            $('#backToTop').click(function () {
+                $('html, body').animate({ scrollTop: 0 }, 600);
+                return false;
+            });
+
+            // LOGIC CHO CHATBOX GEMINI
+            $('#btn-open-chat').click(function () {
+                $('#gemini-chat-container').fadeToggle();
+                $(this).hide();
+            });
+
+            $('#btn-close-chat').click(function () {
+                $('#gemini-chat-container').fadeOut();
+                $('#btn-open-chat').fadeIn();
+            });
+
+            function sendToGemini() {
+                var msg = $('#chat-input').val();
+                if (!msg.trim()) return;
+
+                $('#chat-content').append('<div class="msg-user">' + msg + '</div>');
+                $('#chat-input').val('');
+                $('#chat-content').scrollTop($('#chat-content')[0].scrollHeight);
+
+                $('#chat-content').append('<div id="loading-ai" class="small text-muted mb-2">AI đang trả lời...</div>');
+
+                $.ajax({
+                    url: '/Chat/GetResponse', // Gọi đến ChatController.cs
+                    type: 'POST',
+                    data: { message: msg },
+                    success: function (res) {
+                        $('#loading-ai').remove();
+                        if (res.success) {
+                            $('#chat-content').append('<div class="msg-ai">' + res.reply + '</div>');
+                        } else {
+                            $('#chat-content').append('<div class="msg-ai text-danger">Lỗi: ' + res.error + '</div>');
+                        }
+                        $('#chat-content').scrollTop($('#chat-content')[0].scrollHeight);
+                    }
+                });
+            }
+
+            $('#btn-send').click(sendToGemini);
+            $('#chat-input').keypress(function (e) {
+                if (e.which == 13) sendToGemini();
+            });
+        });
+    </script>
+
+    @RenderSection("scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,116 @@
+﻿@model DOANMONHOC.Models.NHANVIEN
+
+@{
+    ViewBag.Title = "Thêm mới nhân viên";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid mt-4">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">THÊM MỚI NHÂN VIÊN</h4>
+            </div>
+            <div class="card-body">
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="font-weight-bold">Mã nhân viên</label>
+                        @Html.EditorFor(model => model.MANV, new { htmlAttributes = new { @class = "form-control", placeholder = "VD: NV001" } })
+                        @Html.ValidationMessageFor(model => model.MANV, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="col-md-8 mb-3">
+                        <label class="font-weight-bold">Họ tên nhân viên</label>
+                        @Html.EditorFor(model => model.HOTEN, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.HOTEN, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="font-weight-bold">Phòng ban</label>
+                        @Html.DropDownList("MAPB", null, "-- Chọn phòng ban --", htmlAttributes: new { @class = "form-control" })
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="font-weight-bold">Chức vụ</label>
+                        @Html.DropDownList("MACV", null, "-- Chọn chức vụ --", htmlAttributes: new { @class = "form-control" })
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="font-weight-bold">Ngày sinh</label>
+                        @Html.EditorFor(model => model.NGAYSINH, new { htmlAttributes = new { @class = "form-control", type = "date" } })
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="font-weight-bold">Giới tính</label>
+                        @Html.DropDownListFor(model => model.GIOITINH, new SelectList(new[] { "Nam", "Nữ" }), "-- Chọn giới tính --", new { @class = "form-control" })
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="font-weight-bold">Trình độ</label>
+                        @Html.EditorFor(model => model.TRINHDO, new { htmlAttributes = new { @class = "form-control", placeholder = "VD: Thạc sĩ, Đại học..." } })
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="font-weight-bold">Loại nhân viên</label>
+                        @Html.DropDownListFor(model => model.LoaiNV, new SelectList(new[] { "Full-time", "Part-time", "Hợp đồng" }), "-- Chọn loại hình --", new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.LoaiNV, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="font-weight-bold">Số điện thoại</label>
+                        @Html.EditorFor(model => model.SDT, new { htmlAttributes = new { @class = "form-control" } })
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="font-weight-bold">Email</label>
+                        @Html.EditorFor(model => model.EMAIL, new { htmlAttributes = new { @class = "form-control" } })
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="font-weight-bold">Địa chỉ</label>
+                        @Html.EditorFor(model => model.DIACHI, new { htmlAttributes = new { @class = "form-control" } })
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="font-weight-bold">Ngày vào làm</label>
+                        @Html.EditorFor(model => model.NGAYVAOLAM, new { htmlAttributes = new { @class = "form-control", type = "date" } })
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="font-weight-bold">Lương cơ bản</label>
+                        @Html.EditorFor(model => model.LUONGCB, new { htmlAttributes = new { @class = "form-control" } })
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="font-weight-bold">Trạng thái</label>
+                        @Html.DropDownListFor(model => model.TRANGTHAI, new SelectList(new[] { "Đang làm việc", "Đã nghỉ" }), new { @class = "form-control" })
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="font-weight-bold">Thông tin bảo hiểm/sức khỏe</label>
+                        @Html.TextAreaFor(model => model.HINHANH, new { @class = "form-control", rows = "2", placeholder = "Nhập thông tin sức khỏe hoặc link ảnh" })
+                        <small class="text-muted">Ghi chú: Có thể dùng trường này để lưu thông tin sức khỏe.</small>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="font-weight-bold">Tiền sử bệnh</label>
+                   
+                        @Html.TextAreaFor(model => model.LoaiNV, new { @class = "form-control", rows = "2", placeholder = "Nhập tiền sử bệnh lý (nếu có)" })
+                    </div>
+                </div>
+
+                <div class="card-footer text-center">
+                    <button type="submit" class="btn btn-success px-5">
+                        <i class="fas fa-save"></i> Lưu nhân viên
+                    </button>
+                    <a href="@Url.Action("Index")" class="btn btn-secondary px-5">Quay lại</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

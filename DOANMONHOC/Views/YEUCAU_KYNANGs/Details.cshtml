@@ -1,0 +1,42 @@
+﻿@model DOANMONHOC.Models.YEUCAU_KYNANG
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>YEUCAU_KYNANG</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.MUCDO)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.MUCDO)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CHUCVU.TENCV)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CHUCVU.TENCV)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.KYNANG.TENKN)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.KYNANG.TENKN)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { /* id = Model.PrimaryKey */ }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

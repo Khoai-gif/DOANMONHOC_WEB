@@ -1,0 +1,93 @@
+﻿
+@model DOANMONHOC.Models.V_HOPDONG_TONGHOP
+
+@{
+    ViewBag.Title = "Chi tiết Hợp đồng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card shadow border-0" style="border-radius: 15px; overflow: hidden;">
+        <div class="card-header bg-primary text-white py-3">
+            <h4 class="mb-0"><i class="fas fa-info-circle mr-2"></i>CHI TIẾT HỢP ĐỒNG: @Model.MAHD</h4>
+        </div>
+        <div class="card-body p-4">
+            <div class="row">
+                <div class="col-md-4 text-center border-right">
+                    <div class="mb-3">
+                        <img src="@Url.Content("~/Content/Images/" + Model.MANV + ".jpg")"
+                             class="img-thumbnail shadow-sm"
+                             style="width: 180px; height: 180px; object-fit: cover; border-radius: 20px;"
+                             onerror="this.src='@Url.Content("~/Content/Images/user-default.png")'" />
+                    </div>
+                    <h5 class="font-weight-bold text-dark">@Model.HOTEN</h5>
+                    <p class="badge badge-info px-3 py-2">Mã NV: @Model.MANV</p>
+                    <hr />
+                    <div class="text-left">
+                        <p>
+                            <strong>Tình trạng:</strong>
+                            <span class="badge @(Model.TINHTRANG_HIEULUC == "Còn hạn" ? "badge-success" : (Model.TINHTRANG_HIEULUC == "Sắp hết hạn" ? "badge-warning" : "badge-danger"))">
+                                @Model.TINHTRANG_HIEULUC
+                            </span>
+                        </p>
+                        @if (Model.SONGAYCONLAI.HasValue)
+                        {
+                            <p>
+                                <strong>Thời gian còn lại:</strong>
+                                <span class="@(Model.SONGAYCONLAI <= 30 ? "text-danger font-weight-bold" : "text-muted")">
+                                    @Model.SONGAYCONLAI ngày
+                                </span>
+                            </p>
+                        }
+                    </div>
+                </div>
+
+                <div class="col-md-8 pl-md-5">
+                    <h5 class="text-primary mb-4 border-bottom pb-2">Thông tin hợp đồng</h5>
+                    <dl class="row">
+                        <dt class="col-sm-4 text-muted">Loại hợp đồng:</dt>
+                        <dd class="col-sm-8 font-weight-bold text-dark">@Model.LOAIHD</dd>
+
+                        <dt class="col-sm-4 text-muted">Ngày ký kết:</dt>
+                        <dd class="col-sm-8">@(Model.NGAYKY.HasValue ? Model.NGAYKY.Value.ToString("dd/MM/yyyy") : "---")</dd>
+
+                        <dt class="col-sm-4 text-muted">Ngày hết hạn:</dt>
+                        <dd class="col-sm-8">@(Model.NGAYHETHAN.HasValue ? Model.NGAYHETHAN.Value.ToString("dd/MM/yyyy") : "Vô thời hạn")</dd>
+
+                        <dt class="col-sm-4 text-muted">Lương thỏa thuận:</dt>
+                        <dd class="col-sm-8 text-danger font-weight-bold" style="font-size: 1.2rem;">
+                            @string.Format("{0:N0}", Model.LUONGTHOATHUAN) <small>VNĐ</small>
+                        </dd>
+
+                        <dt class="col-sm-4 text-muted">Trạng thái gốc:</dt>
+                        <dd class="col-sm-8">
+                            <span class="badge badge-light border">@Model.TRANGTHAI</span>
+                        </dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer bg-light text-right py-3">
+            <a href="@Url.Action("Index")" class="btn btn-secondary rounded-pill px-4 mr-2">
+                <i class="fas fa-arrow-left mr-1"></i> Quay lại
+            </a>
+            <a href="@Url.Action("Edit", new { id = Model.MAHD })" class="btn btn-warning rounded-pill px-4 shadow-sm">
+                <i class="fas fa-edit mr-1"></i> Chỉnh sửa
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+    dt {
+        margin-bottom: 15px;
+    }
+
+    dd {
+        margin-bottom: 15px;
+    }
+
+    .card {
+        transition: transform 0.3s;
+    }
+</style>

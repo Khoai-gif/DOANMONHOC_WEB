@@ -1,0 +1,132 @@
+﻿@model IEnumerable<DOANMONHOC.Models.KETQUA_PHONGVAN>
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+@{
+    ViewBag.Title = "Quản lý Kết quả Phỏng vấn";
+}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-primary font-weight-bold">QUẢN LÝ KẾT QUẢ PHỎNG VẤN</h2>
+    <a href="@Url.Action("Create", "KETQUA_PHONGVANs")" class="btn btn-primary">
+        <i class="fas fa-plus-circle mr-1"></i> Thêm mới kết quả
+    </a>
+</div>
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="bg-light text-uppercase small font-weight-bold">
+                <tr>
+                    <th class="pl-4">Ứng viên</th>
+                    <th class="text-center">Ngày PV</th>
+                    <th class="text-center">Điểm số</th>
+                    <th>Nhận xét đánh giá</th>
+                    <th class="text-center">Kết quả</th>
+                    <th class="text-right pr-4">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    var trangThaiRaw = item.UNGVIEN?.TRANGTHAI?.Trim() ?? "";
+
+                    if (trangThaiRaw.Contains("Đã") || trangThaiRaw.Contains("PV") || trangThaiRaw.Contains("phỏng"))
+                    {
+                        <tr>
+                            <td class="pl-4">
+                                <span class="font-weight-bold text-dark">@(item.UNGVIEN != null ? item.UNGVIEN.HOTEN : "N/A")</span><br />
+                                <small class="text-muted">Mã UV: @(item.MAUV != null ? item.MAUV.Trim() : "---")</small>
+                            </td>
+                            <td class="text-center">
+                                @if (item.NGAYPV != null)
+                                {
+                                    <span class="text-info"><i class="far fa-calendar-alt mr-1"></i> @item.NGAYPV.Value.ToString("dd/MM/yyyy")</span>
+                                }
+                                else
+                                {
+                                    <small class="text-muted">Chưa cập nhật</small>
+                                }
+                            </td>
+                            <td class="text-center">
+                                <span class="badge badge-pill badge-primary px-3 py-2" style="font-size: 0.9rem;">
+                                    @(item.DIEM ?? 0)
+                                </span>
+                            </td>
+                            <td>
+                                <div class="small text-muted" style="max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="@item.NHANXET">
+                                    @(string.IsNullOrEmpty(item.NHANXET) ? "Chưa có nhận xét" : item.NHANXET)
+                                </div>
+                            </td>
+                            <td class="text-center">
+                                @if (item.DIEM >= 5)
+                                {
+                                    <span class="badge badge-success px-3 py-2"><i class="fas fa-check-circle mr-1"></i> ĐẬU</span>
+                                }
+                                else
+                                {
+                                    <span class="badge badge-danger px-3 py-2"><i class="fas fa-times-circle mr-1"></i> RỚT</span>
+                                }
+                            </td>
+                            <td class="text-right pr-4">
+                                <div class="btn-group">
+                                    <button type="button" class="btn btn-sm btn-outline-info" onclick="sendMail(@item.MAPV)" title="Gửi Email kết quả">
+                                        <i class="fas fa-paper-plane"></i>
+                                    </button>
+
+                                    <a href="@Url.Action("Edit", new { id = item.MAPV })" class="btn btn-sm btn-outline-primary" title="Sửa">
+                                        <i class="fas fa-edit"></i>
+                                    </a>
+                                    <button type="button" class="btn btn-sm btn-outline-danger" onclick="confirmDelete(@item.MAPV)" title="Xóa">
+                                        <i class="fas fa-trash-alt"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+@Html.AntiForgeryToken()
+
+@section scripts {
+    <script>
+        // HÀM GỬI MAIL
+        function sendMail(id) {
+            if (confirm("Xác nhận gửi email thông báo kết quả cho ứng viên này?")) {
+                
+                $.ajax({
+                    url: '@Url.Action("SendEmailResult", "KETQUA_PHONGVANs")',
+                    type: 'POST',
+                    data: { id: id },
+                    success: function (res) {
+                        if (res.success) {
+                            alert("Thành công: " + res.message);
+                        } else {
+                            alert("Lỗi: " + res.message);
+                        }
+                    },
+                    error: function () {
+                        alert("Lỗi kết nối máy chủ hoặc chưa cấu hình hàm SendEmailResult trong Controller!");
+                    }
+                });
+            }
+        }
+        // HÀM XÁC NHẬN XÓA 
+        function confirmDelete(id) {
+            if (confirm("có chắc muốn xóa kết quả phỏng vấn này không?")) {
+                var token = $('input[name="__RequestVerificationToken"]').val();
+                $.post('@Url.Action("Delete", "KETQUA_PHONGVANs")', { id: id, __RequestVerificationToken: token }, function (res) {
+                    if (res.success) {
+                        location.reload();
+                    } else {
+                        alert("Lỗi: " + (res.message || "Không thể xóa!"));
+                    }
+                });
+            }
+        }
+    </script>
+}

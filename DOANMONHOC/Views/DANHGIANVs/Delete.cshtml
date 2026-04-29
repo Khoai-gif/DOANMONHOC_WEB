@@ -1,0 +1,48 @@
+﻿@model DOANMONHOC.Models.DANHGIANV
+
+@{
+    ViewBag.Title = "Delete";
+}
+
+<h2>Delete</h2>
+
+<h3>Are you sure you want to delete this?</h3>
+<div>
+    <h4>DANHGIANV</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.MUCDO)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.MUCDO)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.KYNANG.TENKN)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.KYNANG.TENKN)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.NHANVIEN.HOTEN)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.NHANVIEN.HOTEN)
+        </dd>
+
+    </dl>
+
+    @using (Html.BeginForm()) {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color">
+            <input type="submit" value="Delete" class="btn btn-default" /> |
+            @Html.ActionLink("Back to List", "Index")
+        </div>
+    }
+</div>

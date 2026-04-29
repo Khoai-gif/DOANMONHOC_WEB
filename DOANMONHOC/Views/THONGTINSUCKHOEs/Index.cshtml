@@ -1,0 +1,160 @@
+﻿@model IEnumerable<DOANMONHOC.Models.THONGTINSUCKHOE>
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+@{
+    ViewBag.Title = "Quản lý Sức Khỏe";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid mt-4">
+    <div class="row mb-4 align-items-center">
+        <div class="col-md-6">
+            <h2 class="text-primary font-weight-bold mb-1">
+                <i class="fas fa-heartbeat mr-2"></i>QUẢN LÝ SỨC KHỎE
+            </h2>
+            <p class="text-muted small">Theo dõi chỉ số BMI, thị lực và tiền sử bệnh lý nhân viên.</p>
+        </div>
+        <div class="col-md-6 text-right">
+            <a href="@Url.Action("Create")" class="btn btn-primary shadow-sm rounded-pill px-4">
+                <i class="fas fa-plus-circle mr-1"></i> Thêm hồ sơ mới
+            </a>
+        </div>
+    </div>
+
+    <div class="card shadow border-0" style="border-radius: 15px;">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="pl-4 py-3 border-0">NHÂN VIÊN</th>
+                            <th class="text-center border-0">CHỈ SỐ (H/W)</th>
+                            <th class="text-center border-0">BMI TẠM TÍNH</th>
+                            <th class="border-0">TIỀN SỬ BỆNH</th>
+                            <th class="text-center border-0">THỊ LỰC</th>
+                            <th class="text-center pr-4 border-0">THAO TÁC</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="pl-4 py-3 border-0">
+                                    <div class="d-flex align-items-center">
+                                        <div class="avatar-sm mr-3 d-flex align-items-center justify-content-center shadow-sm"
+                                             style="width: 40px; height: 40px; border-radius: 12px; background: #eef2ff; color: #4e73df;">
+                                            <i class="fas fa-user-md"></i>
+                                        </div>
+                                        <div>
+                                            <div class="font-weight-bold text-dark">@item.NHANVIEN.HOTEN</div>
+                                            <div class="small text-muted">ID: @item.MANV</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="text-center border-0">
+                                    <div class="badge badge-pill badge-light border px-3">
+                                        <span class="text-info">@item.CHIEUCAO cm</span> /
+                                        <span class="text-secondary">@item.CANNANG kg</span>
+                                    </div>
+                                </td>
+                                <td class="text-center border-0">
+                                    @{
+
+                                        if (item.CANNANG.HasValue && item.CHIEUCAO.HasValue && item.CHIEUCAO > 0)
+                                        {
+                                            double h = (double)item.CHIEUCAO / 100;
+                                            double bmi = (double)item.CANNANG / (h * h);
+                                            string color = bmi < 18.5 ? "warning" : (bmi < 25 ? "success" : "danger");
+                                            <span class="badge badge-pill badge-light border text-@color font-weight-bold">@bmi.ToString("0.0")</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge badge-pill badge-light border text-muted">Chưa có DL</span>
+                                        }
+                                    }
+                                </td>
+                                <td class="border-0">
+                                    @if (string.IsNullOrEmpty(item.TIENSUBENH) || item.TIENSUBENH.ToLower().Contains("không"))
+                                    {
+                                        <span class="badge badge-success-soft text-success px-2">
+                                            <i class="fas fa-check-circle mr-1"></i> Bình thường
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-danger-soft text-danger px-2">
+                                            <i class="fas fa-exclamation-triangle mr-1"></i> @item.TIENSUBENH
+                                        </span>
+                                    }
+                                </td>
+                                <td class="text-center font-weight-bold text-primary border-0">
+                                    <i class="far fa-eye mr-1"></i> @item.THILUCTREN10/10
+                                </td>
+
+                                <td class="text-center pr-4 border-0">
+                                    <div class="btn-group shadow-sm border" style="border-radius: 10px; overflow: hidden; background: white;">
+                                        <a href="@Url.Action("Edit", new { id = item.MANV })" class="btn btn-sm btn-action border-right" title="Sửa">
+                                            <i class="fas fa-edit text-primary"></i>
+                                        </a>
+                                        <a href="@Url.Action("Details", new { id = item.MANV })" class="btn btn-sm btn-action border-right" title="Xem">
+                                            <i class="fas fa-eye text-info"></i>
+                                        </a>
+                                        <a href="@Url.Action("Delete", new { id = item.MANV })" class="btn btn-sm btn-action" title="Xóa">
+                                            <i class="fas fa-trash text-danger"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+
+    .btn-action {
+        background: white;
+        border: none;
+        width: 38px;
+        height: 34px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s;
+    }
+
+        .btn-action:hover {
+            background-color: #f8f9fa;
+            transform: scale(1.1);
+        }
+
+
+    .badge-success-soft {
+        background-color: #e8f5e9;
+        color: #2e7d32;
+        border-radius: 6px;
+    }
+
+    .badge-danger-soft {
+        background-color: #ffebee;
+        color: #c62828;
+        border-radius: 6px;
+    }
+
+
+    .table-hover tbody tr:hover {
+        background-color: #f8f9fc;
+        transition: 0.2s;
+    }
+
+    .table td {
+        vertical-align: middle !important;
+    }
+</style>

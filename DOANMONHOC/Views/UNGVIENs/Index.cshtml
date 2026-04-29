@@ -1,0 +1,148 @@
+﻿@model IEnumerable<DOANMONHOC.Models.UNGVIEN>
+
+
+<div class="container-fluid pt-4">
+    <div class="row align-items-center mb-4">
+        <div class="col-6">
+            <h2 class="text-primary font-weight-bold">QUẢN LÝ ỨNG VIÊN</h2>
+        </div>
+        <div class="col-6 text-right">
+
+            <a href="@Url.Action("Create", "UNGVIENs")" class="btn btn-primary shadow">
+                <i class="fas fa-plus-circle mr-1"></i> Thêm ứng viên mới
+            </a>
+        </div>
+    </div>
+
+
+    @if (TempData["Success"] != null)
+    {<div class="alert alert-success">@TempData["Success"]</div>}
+    @if (TempData["Error"] != null)
+    {<div class="alert alert-danger">@TempData["Error"]</div>}
+</div>
+
+<div class="card shadow-sm border-0 rounded-lg">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="bg-light">
+                <tr>
+                    <th>Thông tin ứng viên</th>
+                    <th>Vị trí</th>
+                    <th class="text-center">Ngày nộp</th>
+                    <th class="text-center">CV</th>
+                    <th class="text-center">Trạng thái</th>
+                    <th class="text-right pr-4">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var uv in Model)
+                {
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <div class="avatar-sm-text mr-3 bg-light rounded-circle text-center" style="width: 35px; height: 35px; line-height: 35px;">
+                                    <i class="fas fa-user text-secondary"></i>
+                                </div>
+                                <div>
+                                    <strong class="text-dark">@uv.HOTEN</strong> <br />
+                                    <small class="text-muted"><i class="fas fa-envelope mr-1"></i>@uv.EMAIL</small>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="badge badge-outline-info border text-info px-2">
+                                <i class="fas fa-briefcase mr-1"></i>@(uv.VITRITUYENDUNG != null ? uv.VITRITUYENDUNG.TENVT : "Chưa xác định")
+                            </span>
+                        </td>
+                        <td class="text-center">
+                            <span class="text-muted small">
+                                <i class="far fa-calendar-alt mr-1"></i> @(uv.NGAYNOP != null ? Convert.ToDateTime(uv.NGAYNOP).ToString("dd/MM/yyyy") : "")
+                            </span>
+                        </td>
+                        <td class="text-center">
+                            @if (!string.IsNullOrEmpty(uv.CV_FILE))
+                            {
+                                <a href="@Url.Content(uv.CV_FILE)" target="_blank" class="btn btn-sm btn-light text-danger border shadow-sm">
+                                    <i class="fas fa-file-pdf"></i> Xem CV
+                                </a>
+                            }
+                            else
+                            {
+                                <span class="text-muted small font-italic">Chưa nộp</span>
+                            }
+                        </td>
+                        <td class="text-center">
+                            @{
+
+                                string status = (uv.TRANGTHAI ?? "").Trim().ToLower();
+                            }
+
+                            @if (status.Contains("đã") || status.Contains("pv"))
+                            {
+
+                                <span class="badge badge-success px-3 py-2 text-uppercase" style="border-radius: 20px;">
+                                    <i class="fas fa-check-double mr-1"></i> @uv.TRANGTHAI
+                                </span>
+                            }
+                            else if (status.Contains("chưa") || status.Contains("mới"))
+                            {
+
+                                <span class="badge badge-warning px-3 py-2 text-uppercase text-white" style="border-radius: 20px;">
+                                    <i class="fas fa-clock mr-1"></i> @uv.TRANGTHAI
+                                </span>
+                            }
+                            else
+                            {
+                            
+                                <span class="badge badge-secondary px-3 py-2 text-uppercase" style="border-radius: 20px;">
+                                    @uv.TRANGTHAI
+                                </span>
+                            }
+                        </td>
+                        <td class="text-right pr-4">
+                            <div class="btn-group shadow-sm">
+                                <a href="@Url.Action("Edit", "UNGVIENs", new { id = uv.MAUV.Trim() })" class="btn btn-sm btn-white text-primary border" title="Sửa">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a href="@Url.Action("Details", "UNGVIENs", new { id = uv.MAUV.Trim() })" class="btn btn-sm btn-white text-info border" title="Chi tiết">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <button type="button" class="btn btn-sm btn-white text-danger border" onclick="confirmDelete('@uv.MAUV.Trim()')" title="Xóa">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+@Html.AntiForgeryToken()
+
+@section Scripts {
+    <script>
+    function confirmDelete(id) {
+        if (confirm("Bạn có chắc chắn muốn xóa ứng viên này không?")) {
+            var form = document.createElement("form");
+            form.method = "POST";
+        
+            form.action = "@Url.Action("Delete", "UNGVIENs")/" + id;
+
+            var token = $('input[name="__RequestVerificationToken"]').val();
+            if(token) {
+                var inputToken = document.createElement("input");
+                inputToken.type = "hidden";
+                inputToken.name = "__RequestVerificationToken";
+                inputToken.value = token;
+                form.appendChild(inputToken);
+            }
+
+            document.body.appendChild(form);
+            form.submit();
+        }
+    }
+    </script>
+}

@@ -1,0 +1,190 @@
+﻿@model IEnumerable<DOANMONHOC.Models.CHAMCONG_TONGHOP>
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"]
+    </div>
+}
+@{
+    ViewBag.Title = "Quản lý Chấm công";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid mt-4 fade-in-up">
+    @* --- Header Section --- *@
+    <div class="row mb-4 align-items-center">
+        <div class="col-md-6">
+            <h2 class="text-primary font-weight-bold mb-1">
+                <i class="fas fa-calendar-check mr-2"></i>QUẢN LÝ CHẤM CÔNG
+            </h2>
+            <p class="text-muted small">Dữ liệu tự động trừ 1h nghỉ trưa nếu làm trên 5 tiếng.</p>
+        </div>
+        <div class="col-md-6 text-right">
+            <a href="@Url.Action("Create")" class="btn btn-primary shadow-sm rounded-pill px-4">
+                <i class="fas fa-plus-circle mr-1"></i> Thêm mới dữ liệu
+            </a>
+        </div>
+    </div>
+
+    @* --- Main Card Table --- *@
+    <div class="card shadow border-0" style="border-radius: 15px; overflow: hidden;">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="pl-4 py-3 border-0 text-secondary small">NGÀY / NHÂN VIÊN</th>
+                            <th class="border-0 text-secondary small">GIỜ VÀO - RA</th>
+                            <th class="text-center border-0 text-secondary small">GIỜ CÔNG CHÍNH</th>
+                            <th class="text-center border-0 text-secondary small">BỔ SUNG (BS)</th>
+                            <th class="text-center border-0 text-secondary small">TỔNG CÔNG</th>
+                            <th class="text-center border-0 text-secondary small">TRẠNG THÁI</th>
+                            <th class="text-center pr-4 border-0 text-secondary small">THAO TÁC</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="pl-4 py-3 border-0">
+                                    <div class="d-flex align-items-center">
+                                        <div class="avatar-sm mr-3 shadow-sm d-flex align-items-center justify-content-center"
+                                             style="width: 40px; height: 40px; border-radius: 10px; background: #eef2ff; color: #4e73df;">
+                                            <i class="fas fa-user"></i>
+                                        </div>
+                                        <div>
+                                            <div class="font-weight-bold text-dark">@item.NHANVIEN.HOTEN</div>
+                                            <div class="text-muted" style="font-size: 0.8rem;">
+                                                <i class="far fa-calendar-alt mr-1"></i> @item.NGAY.ToString("dd/MM/yyyy")
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="border-0">
+                                    <div class="badge-time">
+                                        <span class="text-success font-weight-bold">@(item.GIOVAO?.ToString(@"hh\:mm") ?? "--:--")</span>
+                                        <i class="fas fa-long-arrow-alt-right mx-2 text-muted"></i>
+                                        <span class="text-danger font-weight-bold">@(item.GIORA?.ToString(@"hh\:mm") ?? "--:--")</span>
+                                    </div>
+                                    @if (item.GIOVAO.HasValue && item.GIORA.HasValue && (item.GIORA.Value - item.GIOVAO.Value).TotalHours > 5)
+                                    {
+                                        <div class="small text-muted" style="font-size: 0.7rem;">(Đã trừ 1h nghỉ trưa)</div>
+                                    }
+                                </td>
+                                <td class="text-center border-0 font-weight-bold text-dark">
+                                    @string.Format("{0:0.##}", item.SOGIOCONG) <small class="text-muted">h</small>
+                                </td>
+                                <td class="text-center border-0">
+                                    @if (item.SOGIOCONG_BS > 0)
+                                    {
+                                        <span class="badge badge-warning-soft text-warning px-2">
+                                            +@string.Format("{0:0.##}", item.SOGIOCONG_BS) h
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted small">--</span>
+                                    }
+                                </td>
+                                <td class="text-center border-0">
+                                    <div class="h6 mb-0 font-weight-bold text-primary">
+                                        @string.Format("{0:0.##}", (item.SOGIOCONG ?? 0) + (item.SOGIOCONG_BS ?? 0)) <small>h</small>
+                                    </div>
+                                </td>
+                                <td class="text-center border-0">
+
+                                    @if (item.TRANGTHAI == "DaDuyet" || item.TRANGTHAI == "Đã duyệt")
+                                    {
+                                        <span class="badge badge-success-soft text-success px-3">
+                                            <i class="fas fa-check-circle mr-1"></i> Đã duyệt
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-secondary-soft text-secondary px-3">
+                                            <i class="fas fa-clock mr-1"></i> Chờ duyệt
+                                        </span>
+                                    }
+                                </td>
+                                <td class="text-center pr-4 border-0">
+                                    <div class="btn-group shadow-sm border" style="border-radius: 8px; overflow: hidden;">
+                                        <a href="@Url.Action("Edit", new { id = item.MA })" class="btn btn-sm btn-white border-right" title="Sửa">
+                                            <i class="fas fa-edit text-primary"></i>
+                                        </a>
+                                        <a href="@Url.Action("Details", new { id = item.MA })" class="btn btn-sm btn-white border-right" title="Xem">
+                                            <i class="fas fa-eye text-info"></i>
+                                        </a>
+                                        <a href="@Url.Action("Delete", new { id = item.MA })" class="btn btn-sm btn-white" title="Xóa">
+                                            <i class="fas fa-trash text-danger"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .fade-in-up {
+        animation: fadeInUp 0.5s ease-out forwards;
+    }
+
+    @@keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .table thead th {
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-size: 0.75rem;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: #f8f9fc;
+        transition: 0.2s;
+    }
+
+    .badge-success-soft {
+        background-color: #e8f5e9;
+        color: #2e7d32;
+        border-radius: 10px;
+    }
+
+    .badge-secondary-soft {
+        background-color: #f4f4f4;
+        color: #6c757d;
+        border-radius: 10px;
+    }
+
+    .badge-warning-soft {
+        background-color: #fff9db;
+        color: #f08c00;
+        border-radius: 10px;
+        font-weight: bold;
+    }
+
+    .btn-white {
+        background: white;
+        border: none;
+    }
+
+        .btn-white:hover {
+            background: #f8f9fa;
+        }
+
+    .table td {
+        vertical-align: middle !important;
+    }
+</style>

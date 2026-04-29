@@ -1,0 +1,58 @@
+﻿@model DOANMONHOC.Models.KETQUA_PHONGVAN
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>KETQUA_PHONGVAN</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.NGAYPV)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.NGAYPV)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.DIEM)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.DIEM)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.NHANXET)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.NHANXET)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.KETQUA)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.KETQUA)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.UNGVIEN.HOTEN)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.UNGVIEN.HOTEN)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.MAPV }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

@@ -1,0 +1,58 @@
+﻿@model DOANMONHOC.Models.THONGTINBAOHIEM
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>THONGTINBAOHIEM</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.LOAIBAOHIEM)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.LOAIBAOHIEM)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.SOBAOHIEM)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.SOBAOHIEM)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.THOIHAN)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.THOIHAN)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.TRANGTHAI)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TRANGTHAI)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.NHANVIEN.HOTEN)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.NHANVIEN.HOTEN)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.MANV }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

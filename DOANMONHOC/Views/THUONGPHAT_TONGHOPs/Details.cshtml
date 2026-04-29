@@ -1,0 +1,74 @@
+﻿@model DOANMONHOC.Models.THUONGPHAT_TONGHOP
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>THUONGPHAT_TONGHOP</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.LOAI)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.LOAI)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.SOTIEN)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.SOTIEN)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.HE_SO)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.HE_SO)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.LYDO)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.LYDO)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.NGAY_APDUNG)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.NGAY_APDUNG)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.GHICHU)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.GHICHU)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.NHANVIEN.HOTEN)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.NHANVIEN.HOTEN)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.MATP }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

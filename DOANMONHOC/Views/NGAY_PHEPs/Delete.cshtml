@@ -1,0 +1,61 @@
+﻿@model DOANMONHOC.Models.NGAY_PHEP
+
+@{
+    ViewBag.Title = "Xóa đơn nghỉ phép";
+}
+
+<div class="main-content">
+    <h2 class="text-danger"><i class="fas fa-exclamation-triangle"></i> Xác nhận xóa</h2>
+    <hr />
+
+    <div class="alert alert-warning">
+        <h4><i class="fas fa-question-circle"></i> Bạn có chắc chắn muốn xóa đơn nghỉ phép này không?</h4>
+        <p>Thao tác này sẽ gỡ bỏ đơn nghỉ phép của nhân viên <strong>@Model.NHANVIEN.HOTEN</strong> khỏi hệ thống.</p>
+    </div>
+
+    <div>
+        <dl class="row px-4">
+            <dt class="col-sm-3">Nhân viên:</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.NHANVIEN.HOTEN)</dd>
+
+            <dt class="col-sm-3">Loại nghỉ:</dt>
+            <dd class="col-sm-9"><span class="badge badge-info">@Html.DisplayFor(model => model.LOAI)</span></dd>
+
+            <dt class="col-sm-3">Từ ngày:</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.NGAY_BATDAU)</dd>
+
+            <dt class="col-sm-3">Đến ngày:</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.NGAY_KETTHUC)</dd>
+
+            <dt class="col-sm-3">Lý do:</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.LYDO)</dd>
+
+            <dt class="col-sm-3">Trạng thái:</dt>
+            <dd class="col-sm-9">
+                @if (Model.TRANGTHAI == "Đã duyệt")
+                {
+                    <span class="text-success font-weight-bold">@Model.TRANGTHAI</span>
+                }
+                else
+                {
+                    <span class="text-warning">@Model.TRANGTHAI</span>
+                }
+            </dd>
+        </dl>
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(model => model.MAPHEP) 
+
+            <div class="form-actions no-color mt-4">
+                <button type="submit" class="btn btn-danger px-4 shadow-sm">
+                    <i class="fas fa-trash-alt"></i> Xác nhận xóa
+                </button>
+                <a href="@Url.Action("Index")" class="btn btn-secondary px-4 ml-2 shadow-sm">
+                    <i class="fas fa-undo"></i> Quay lại danh sách
+                </a>
+            </div>
+        }
+    </div>
+</div>

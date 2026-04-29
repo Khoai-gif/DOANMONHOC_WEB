@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="2b0db64431c1447fb1f824cf8676c516" Name="Diagram1" ZoomLevel="64">
+        <EntityTypeShape EntityType="QLNSCTABCModel.AUDIT_LOG" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNSCTABCModel.BANGCAP" Width="1.5" PointX="3" PointY="20.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNSCTABCModel.BANGCAPNV" Width="1.5" PointX="5.25" PointY="22.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNSCTABCModel.CHAMCONG_TONGHOP" Width="1.5" PointX="5.25" PointY="11.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNSCTABCModel.CHUCVU" Width="1.5" PointX="0.75" PointY="25.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNSCTABCModel.DANHGIANV" Width="1.5" PointX="8.25" PointY="25.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNSCTABCModel.DANHMUC_NGAYLE" Width="1.5" PointX="2.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNSCTABCModel.HOPDONG" Width="1.5" PointX="5.25" PointY="19.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNSCTABCModel.KETQUA_PHONGVAN" Width="1.5" PointX="8.25" PointY="7.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNSCTABCModel.KYNANG" Width="1.5" PointX="6" PointY="16.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNSCTABCModel.LUONG" Width="1.5" PointX="5.25" PointY="28.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNSCTABCModel.NGAY_PHEP" Width="1.5" PointX="5.25" PointY="32.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNSCTABCModel.NHANTHAN" Width="1.5" PointX="5.25" PointY="36.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNSCTABCModel.NHANVIEN" Width="1.5" PointX="3" PointY="23.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNSCTABCModel.PHIEULUONG" Width="1.5" PointX="5.25" PointY="40.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNSCTABCModel.PHONGBAN" Width="1.5" PointX="0.75" PointY="22.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNSCTABCModel.sysdiagram" Width="1.5" PointX="0.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNSCTABCModel.TAIKHOANNHANVIEN" Width="1.5" PointX="5.25" PointY="44.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNSCTABCModel.THONGTINBAOHIEM" Width="1.5" PointX="5.25" PointY="47.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNSCTABCModel.THONGTINSUCKHOE" Width="1.5" PointX="5.25" PointY="50" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNSCTABCModel.THUONGPHAT_TONGHOP" Width="1.5" PointX="5.25" PointY="53.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNSCTABCModel.TUYEN_DUNG_NHANVIEN" Width="1.5" PointX="8.25" PointY="22.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNSCTABCModel.UNGVIEN" Width="1.5" PointX="6" PointY="7" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNSCTABCModel.VITRITUYENDUNG" Width="1.5" PointX="3.75" PointY="7.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="QLNSCTABCModel.YEUCAU_KYNANG" Width="1.5" PointX="6" PointY="25.625" IsExpanded="true" />
+        <AssociationConnector Association="QLNSCTABCModel.FK__BANGCAPNV__MABC__4D94879B" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNSCTABCModel.FK__BANGCAPNV__MANV__4CA06362" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNSCTABCModel.FK__CHAMCONG_T__MANV__5812160E" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNSCTABCModel.FK__NHANVIEN__MACV__3F466844" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNSCTABCModel.FK__YEUCAU_KYN__MACV__05D8E0BE" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNSCTABCModel.FK__DANHGIANV__MAKN__47DBAE45" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNSCTABCModel.FK__DANHGIANV__MANV__46E78A0C" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNSCTABCModel.FK__HOPDONG__MANV__5070F446" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNSCTABCModel.FK__KETQUA_PHO__MAUV__7D439ABD" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNSCTABCModel.FK__YEUCAU_KYN__MAKN__06CD04F7" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNSCTABCModel.FK__LUONG__MANV__5AEE82B9" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNSCTABCModel.FK__NGAY_PHEP__MANV__6EF57B66" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNSCTABCModel.FK__NHANTHAN__MANV__4222D4EF" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNSCTABCModel.FK__NHANVIEN__MAPB__3E52440B" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNSCTABCModel.FK__PHIEULUONG__MANV__6754599E" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNSCTABCModel.FK__TAIKHOANNH__MANV__71D1E811" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNSCTABCModel.FK__THONGTINBA__MANV__534D60F1" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNSCTABCModel.FK__THONGTINSU__MANV__160F4887" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNSCTABCModel.FK__THUONGPHAT__MANV__6A30C649" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNSCTABCModel.FK__TUYEN_DUNG__MANV__02084FDA" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNSCTABCModel.FK__TUYEN_DUNG__MAUV__01142BA1" ManuallyRouted="false" />
+        <AssociationConnector Association="QLNSCTABCModel.FK__UNGVIEN__MAVT__7A672E12" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="QLNSCTABCModel.V_THONGKE_PHONGBAN" Width="1.5" PointX="7.75" PointY="3.75" />
+        <EntityTypeShape EntityType="QLNSCTABCModel.V_THONGTIN_NHANVIEN" Width="1.5" PointX="9.75" PointY="0.75" />
+        <EntityTypeShape EntityType="QLNSCTABCModel.V_UNGVIEN_KQ" Width="1.5" PointX="0.75" PointY="10.75" />
+        <EntityTypeShape EntityType="QLNSCTABCModel.V_XEPLOAI_NV" Width="1.5" PointX="8.75" PointY="10.75" />
+        <EntityTypeShape EntityType="QLNSCTABCModel.V_NHANSU_TONGHOP" Width="1.5" PointX="11.875" PointY="2" />
+        <EntityTypeShape EntityType="QLNSCTABCModel.V_HOPDONG_TONGHOP" Width="1.5" PointX="11.375" PointY="9.75" />
+        <EntityTypeShape EntityType="QLNSCTABCModel.V_BANG_LUONG_TONG_HOP" Width="1.5" PointX="8.375" PointY="13.75" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

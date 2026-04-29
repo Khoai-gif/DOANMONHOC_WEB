@@ -1,0 +1,176 @@
+﻿@model DOANMONHOC.Models.V_BANG_LUONG_TONG_HOP
+
+@{
+    ViewBag.Title = "Phiếu lương chi tiết";
+}
+
+<div class="container py-5">
+    <div class="card shadow-lg border-0 mx-auto" style="max-width: 800px; border-radius: 20px;">
+        @* Header Phiếu Lương *@
+        <div class="card-header bg-primary text-white p-4" style="border-radius: 20px 20px 0 0;">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h3 class="mb-0 fw-bold text-uppercase">Phiếu Lương Nhân Viên</h3>
+                    <p class="mb-0 opacity-75">Kỳ lương: Tháng @Model.THANG Năm @Model.NAM</p>
+                </div>
+                <div class="text-end">
+                    <h5 class="mb-0 font-weight-bold">@Model.TENPB</h5>
+                    <small>Mã số phiếu: #PAY-@Model.MALUONG</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-body p-5">
+            @* Thông tin nhân viên *@
+            <div class="row mb-4">
+                <div class="col-sm-6">
+                    <h6 class="text-muted text-uppercase small fw-bold">Nhân viên nhận</h6>
+                    <h4 class="text-primary fw-bold">@Model.HOTEN</h4>
+                    <p class="text-muted">Mã nhân viên: <strong>@Model.MANV</strong></p>
+                </div>
+                <div class="col-sm-6 text-sm-end">
+                    <h6 class="text-muted text-uppercase small fw-bold">Ngày xuất phiếu</h6>
+                    <p class="fw-bold">@DateTime.Now.ToString("dd/MM/yyyy")</p>
+                </div>
+            </div>
+
+            <hr class="my-4" style="border-top: 2px dashed #dee2e6;">
+
+            @* Chi tiết các khoản lương *@
+            <div class="table-responsive">
+                <table class="table table-borderless">
+                    <thead>
+                        <tr class="text-uppercase small text-muted border-bottom">
+                            <th>Mô tả khoản thu nhập</th>
+                            <th class="text-center">Số lượng/Hệ số</th>
+                            <th class="text-end">Thành tiền</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @* 1. Lương cơ bản *@
+                        <tr>
+                            <td class="py-3">
+                                <div class="fw-bold">Lương cơ bản</div>
+                                <small class="text-muted">Mức lương thỏa thuận trên hợp đồng</small>
+                            </td>
+                            <td class="text-center py-3">208h (chuẩn)</td>
+                            <td class="text-end py-3">@string.Format("{0:N0}", Model.LUONGCB) đ</td>
+                        </tr>
+
+                        @* 2. Lương công thực tế *@
+                        <tr>
+                            <td class="py-3">
+                                <div class="fw-bold">Lương theo công thực tế</div>
+                                <small class="text-muted">Dựa trên @Model.SOGIOLAMVIEC giờ làm việc</small>
+                            </td>
+                            <td class="text-center py-3">@Model.SOGIOLAMVIEC h</td>
+                            <td class="text-end py-3 text-dark fw-bold">@string.Format("{0:N0}", Model.TIENLUONG_AUTO) đ</td>
+                        </tr>
+
+                        @* 3. Phụ cấp cố định (7 triệu) *@
+                        <tr>
+                            <td class="py-3">
+                                <div class="fw-bold text-info">Phụ cấp cố định</div>
+                                <small class="text-muted">Trách nhiệm, ăn trưa, xăng xe</small>
+                            </td>
+                            <td class="text-center py-3">---</td>
+                            <td class="text-end py-3 text-info">+ @string.Format("{0:N0}", Model.PHUCAP) đ</td>
+                        </tr>
+
+                        @* 4. Thưởng đột xuất  *@
+                        <tr>
+                            <td class="py-3">
+                                <div class="fw-bold text-success">Thưởng đột xuất</div>
+                                <small class="text-muted">Thưởng dự án, chuyên cần tháng @Model.THANG</small>
+                            </td>
+                            <td class="text-center py-3">---</td>
+                            <td class="text-end py-3 text-success">+ @string.Format("{0:N0}", Model.THUONG_DOT_XUAT) đ</td>
+                        </tr>
+
+                        @* 5. Khấu trừ/Phạt  *@
+                        <tr class="border-bottom">
+                            <td class="py-3">
+                                <div class="fw-bold text-danger">Khấu trừ & Phạt</div>
+                                <small class="text-muted">BHXH, vi phạm kỷ luật hoặc thuế</small>
+                            </td>
+                            <td class="text-center py-3">---</td>
+                            <td class="text-end py-3 text-danger">- @string.Format("{0:N0}", Model.KHAUTRU_PHAT) đ</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="2" class="text-uppercase fw-bold pt-4 text-dark" style="font-size: 1.2rem;">Thực nhận tháng @Model.THANG</td>
+                            <td class="text-end pt-4 text-primary fw-bold" style="font-size: 1.5rem;">
+                                @string.Format("{0:N0}", Model.TONGLUONG_THAT) đ
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            @* Ghi chú và Nút in *@
+            <div class="mt-5 p-3 bg-light rounded shadow-sm no-print">
+                <div class="row align-items-center">
+                    <div class="col-md-7">
+                        <small class="text-muted font-italic">Ghi chú: Mọi thắc mắc về bảng lương vui lòng liên hệ phòng nhân sự trước ngày 05 hàng tháng.</small>
+                    </div>
+                    <div class="col-md-5 text-end">
+                        <button onclick="window.print()" class="btn btn-outline-danger shadow-sm">
+                            <i class="fas fa-print me-2"></i>In phiếu lương
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @* Chân trang phiếu lương *@
+        <div class="card-footer bg-white border-0 text-center pb-4">
+            <a href="@Url.Action("Edit", new { id = Model.MALUONG })" class="btn btn-link text-decoration-none text-primary fw-bold no-print">Chỉnh sửa nội dung</a>
+            <span class="mx-2 text-muted no-print">|</span>
+            <a href="@Url.Action("Index")" class="btn btn-link text-decoration-none text-secondary no-print">Quay lại danh sách</a>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background-color: #f0f2f5;
+    }
+
+    .card {
+        transition: transform 0.3s;
+    }
+
+    .fw-bold {
+        font-weight: 700 !important;
+    }
+
+    @@media print {
+        body {
+            background-color: white !important;
+        }
+
+        .no-print {
+            display: none !important;
+        }
+
+        .shadow-lg {
+            box-shadow: none !important;
+        }
+
+        .container {
+            width: 100% !important;
+            max-width: 100% !important;
+            padding: 0 !important;
+        }
+
+        .card {
+            border: none !important;
+        }
+
+        .bg-primary {
+            background-color: #0d6efd !important;
+            -webkit-print-color-adjust: exact;
+        }
+    }
+</style>

@@ -1,0 +1,145 @@
+﻿@model IEnumerable<DOANMONHOC.Models.AUDIT_LOG>
+
+@{
+    ViewBag.Title = "Hệ thống giám sát";
+}
+
+<div class="container-fluid mt-4">
+    <div class="card shadow-sm border-0 mb-4" style="border-radius: 15px;">
+        <div class="card-header d-flex justify-content-between align-items-center py-3"
+             style="background: #4e73df; border-radius: 15px 15px 0 0 !important; color: white;">
+            <h5 class="mb-0 font-weight-bold"><i class="fas fa-shield-alt mr-2"></i>NHẬT KÝ THAO TÁC HỆ THỐNG</h5>
+            <span class="badge badge-light px-3 py-2" style="color: #4e73df;">
+                <i class="fas fa-calendar-day mr-1"></i> @DateTime.Now.ToString("dd/MM/yyyy")
+            </span>
+        </div>
+
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead style="background: #f8f9fc; color: #4e73df; text-transform: uppercase; font-size: 0.8rem;">
+                        <tr>
+                            <th class="pl-4 py-3 border-0">Bảng dữ liệu</th>
+                            <th class="py-3 border-0 text-center">Hành động</th>
+                            <th class="py-3 border-0">Người thực hiện</th>
+                            <th class="py-3 border-0">Thời gian</th>
+                            <th class="py-3 border-0">Ghi chú</th>
+                            <th class="py-3 border-0 text-center">Quản lý</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="pl-4">
+                                    <div class="d-flex align-items-center">
+                                        <div class="table-icon mr-2"><i class="fas fa-table"></i></div>
+                                        <span class="font-weight-bold">@item.TENBANG</span>
+                                    </div>
+                                </td>
+                                <td class="text-center">
+                                    @if (item.HANHDONG.ToLower().Contains("xóa"))
+                                    {
+                                        <span class="status-badge bg-danger-light text-danger border-danger">Xóa dữ liệu</span>
+                                    }
+                                    else if (item.HANHDONG.ToLower().Contains("sửa"))
+                                    {
+                                        <span class="status-badge bg-warning-light text-warning border-warning">Chỉnh sửa</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="status-badge bg-success-light text-success border-success">Thêm mới</span>
+                                    }
+                                </td>
+                                <td>
+                                    <span class="text-dark font-weight-bold"><i class="fas fa-user-circle mr-1 text-muted"></i>@item.NGUOITHUCHIEN</span>
+                                </td>
+                                <td>
+                                    <small class="text-muted"><i class="far fa-clock mr-1"></i>@item.THOIGIAN</small>
+                                </td>
+                                <td>
+                                    <div class="note-text small">@(string.IsNullOrEmpty(item.GHICHU) ? "---" : item.GHICHU)</div>
+                                </td>
+                                <td class="text-center">
+                                    <a href="@Url.Action("Delete", new { id = item.ID })" class="btn-delete" title="Gỡ log">
+                                        <i class="fas fa-minus-circle"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="card-footer bg-white py-3 border-0 text-muted small d-flex justify-content-between">
+            <span>Dữ liệu được giám sát bởi: <strong>Admin</strong></span>
+            <span>Tổng cộng: <strong>@Model.Count()</strong> logs</span>
+        </div>
+    </div>
+</div>
+
+<style>
+
+    body {
+        background-color: #f4f6f9;
+    }
+
+    .status-badge {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 5px 12px;
+        border-radius: 30px;
+        border: 1px solid;
+        display: inline-block;
+        min-width: 100px;
+    }
+
+    .bg-danger-light {
+        background-color: #fff5f5;
+    }
+
+    .bg-warning-light {
+        background-color: #fffaf0;
+    }
+
+    .bg-success-light {
+        background-color: #f0fff4;
+    }
+
+
+    .table-icon {
+        width: 30px;
+        height: 30px;
+        background: #eef2ff;
+        color: #4e73df;
+        border-radius: 6px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .table td {
+        vertical-align: middle !important;
+        padding: 15px 10px;
+    }
+
+    .note-text {
+        background: #fdfdfd;
+        padding: 4px 8px;
+        border-radius: 4px;
+        color: #6e707e;
+        border: 1px dashed #eaecf4;
+    }
+
+ 
+    .btn-delete {
+        color: #d1d3e2;
+        font-size: 1.2rem;
+        transition: 0.3s;
+    }
+
+        .btn-delete:hover {
+            color: #e74a3b;
+            transform: scale(1.1);
+        }
+</style>

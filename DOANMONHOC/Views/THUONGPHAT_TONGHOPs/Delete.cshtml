@@ -1,0 +1,88 @@
+﻿@model DOANMONHOC.Models.THUONGPHAT_TONGHOP
+
+@{
+    ViewBag.Title = "Xóa bản ghi Thưởng/Phạt";
+}
+
+<div class="container py-4">
+    <div class="card shadow border-0 mx-auto" style="max-width: 700px; border-radius: 15px;">
+        <div class="card-header bg-danger text-white p-3" style="border-radius: 15px 15px 0 0;">
+            <h4 class="mb-0"><i class="fas fa-exclamation-triangle me-2"></i>Xác nhận xóa dữ liệu</h4>
+        </div>
+
+        <div class="card-body p-4">
+            <div class="alert alert-warning">
+                <strong>Cảnh báo!</strong> Ông có chắc chắn muốn xóa khoản <b>@Model.LOAI</b> này không?
+                Hành động này sẽ làm thay đổi tổng lương của nhân viên trong tháng tương ứng.
+            </div>
+
+            <div class="row px-2">
+                <table class="table table-bordered">
+                    <tr>
+                        <th class="bg-light w-40">Nhân viên</th>
+                        <td class="fw-bold text-primary">@Model.NHANVIEN.HOTEN (@Model.MANV)</td>
+                    </tr>
+                    <tr>
+                        <th class="bg-light">Loại hình</th>
+                        <td>
+                            @if (Model.LOAI == "Thưởng")
+                            {
+                                <span class="badge bg-success">Thưởng</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">Phạt</span>
+                            }
+                        </td>
+                    </tr>
+                    <tr>
+                        <th class="bg-light">Số tiền</th>
+                        <td class="fw-bold text-danger">@string.Format("{0:N0}", Model.SOTIEN) đ</td>
+                    </tr>
+                    <tr>
+                        <th class="bg-light">Ngày áp dụng</th>
+                        <td>@Model.NGAY_APDUNG.ToString("dd/MM/yyyy")</td>
+                    </tr>
+                    <tr>
+                        <th class="bg-light">Lý do</th>
+                        <td>@Model.LYDO</td>
+                    </tr>
+                    <tr>
+                        <th class="bg-light">Ghi chú</th>
+                        <td>@Model.GHICHU</td>
+                    </tr>
+                </table>
+            </div>
+
+            @using (Html.BeginForm())
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="d-flex justify-content-center gap-3 mt-4">
+                    <a href="@Url.Action("Index")" class="btn btn-outline-secondary px-4">
+                        <i class="fas fa-arrow-left me-1"></i>Quay lại
+                    </a>
+                    <button type="submit" class="btn btn-danger px-4 shadow-sm">
+                        <i class="fas fa-trash-alt me-1"></i>Xác nhận xóa ngay
+                    </button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<style>
+    .table th {
+        font-weight: 600;
+        color: #4a5568;
+    }
+
+    .badge {
+        font-size: 0.9rem;
+        padding: 8px 12px;
+    }
+
+    .w-40 {
+        width: 35%;
+    }
+</style>

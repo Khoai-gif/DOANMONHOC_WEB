@@ -1,0 +1,127 @@
+﻿@model DOANMONHOC.Models.LUONG
+
+@{
+    ViewBag.Title = "Cập nhật Bảng Lương";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-9">
+            <div class="card shadow-sm border-0" style="border-radius: 15px;">
+                <div class="card-header bg-white py-3 border-bottom">
+                    <h5 class="m-0 font-weight-bold text-primary text-uppercase">
+                        <i class="fas fa-edit me-2"></i>Cập nhật thông tin lương
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+                        @Html.HiddenFor(model => model.MALUONG)
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold text-muted small text-uppercase">Nhân viên</label>
+                                @Html.DropDownList("MANV", null, htmlAttributes: new { @class = "form-select shadow-none", @id = "MANV" })
+                                @Html.ValidationMessageFor(model => model.MANV, "", new { @class = "text-danger small" })
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label fw-bold text-muted small text-uppercase">Tháng</label>
+                                @Html.EditorFor(model => model.THANG, new { htmlAttributes = new { @class = "form-control shadow-none" } })
+                                @Html.ValidationMessageFor(model => model.THANG, "", new { @class = "text-danger small" })
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label fw-bold text-muted small text-uppercase">Năm</label>
+                                @Html.EditorFor(model => model.NAM, new { htmlAttributes = new { @class = "form-control shadow-none" } })
+                                @Html.ValidationMessageFor(model => model.NAM, "", new { @class = "text-danger small" })
+                            </div>
+
+                            <hr class="my-4 text-muted opacity-25">
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold text-muted small text-uppercase text-primary">
+                                    <i class="fas fa-robot me-1"></i>Lương cơ bản (Hệ thống)
+                                </label>
+                                @Html.EditorFor(model => model.LUONGCB, new { htmlAttributes = new { @class = "form-control bg-light", @readonly = "readonly", @id = "LUONGCB" } })
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold text-muted small text-uppercase text-primary">
+                                    <i class="fas fa-robot me-1"></i>Phụ cấp mặc định
+                                </label>
+                                @Html.EditorFor(model => model.PHUCAP, new { htmlAttributes = new { @class = "form-control bg-light", @readonly = "readonly", @id = "PHUCAP" } })
+                            </div>
+
+                            <hr class="my-4 text-muted opacity-25">
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold text-muted small text-uppercase">Tiền Thưởng (VNĐ)</label>
+                                @Html.EditorFor(model => model.THUONG, new { htmlAttributes = new { @class = "form-control shadow-none border-success", @placeholder = "0" } })
+                                @Html.ValidationMessageFor(model => model.THUONG, "", new { @class = "text-danger small" })
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold text-muted small text-uppercase">Khấu trừ / Phạt (VNĐ)</label>
+                                @Html.EditorFor(model => model.KHAUTRU, new { htmlAttributes = new { @class = "form-control shadow-none border-danger", @placeholder = "0" } })
+                                @Html.ValidationMessageFor(model => model.KHAUTRU, "", new { @class = "text-danger small" })
+                            </div>
+
+                            @Html.HiddenFor(model => model.SOGIOLAMVIEC)
+                            @Html.HiddenFor(model => model.TIENLUONG)
+                            @Html.HiddenFor(model => model.TONGLUONG)
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4 pt-3 border-top">
+                            <a href="@Url.Action("Index")" class="btn btn-light rounded-pill px-4 me-2">Quay lại</a>
+                            <button type="submit" class="btn btn-primary rounded-pill px-5 shadow-sm">
+                                <i class="fas fa-check-circle me-2"></i>Lưu thay đổi
+                            </button>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="alert alert-info mt-4 border-0 shadow-sm" style="border-radius: 12px;">
+                <i class="fas fa-info-circle me-2"></i>
+                <strong>Mẹo:</strong> Khi bạn thay đổi <strong>Nhân viên</strong> hoặc <strong>Kỳ lương</strong>, hệ thống sẽ tự động tính toán lại số giờ công dựa trên bảng chấm công sau khi nhấn Lưu.
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background-color: #f1f5f9;
+    }
+
+    .form-control:focus, .form-select:focus {
+        border-color: #4e73df;
+        box-shadow: none;
+    }
+
+    .bg-light {
+        background-color: #f8fafc !important;
+        color: #64748b;
+        font-weight: bold;
+    }
+</style>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        $(document).ready(function () {
+     
+            $("#MANV").change(function () {
+                var maNV = $(this).val();
+                if (maNV) {
+               
+                    $.get("/LUONGs/GetPhuCapTheoNV", { id: maNV }, function (data) {
+                        $("#PHUCAP").val(data);
+                    });
+                   
+                    $.get("/LUONGs/GetLuongCB", { id: maNV }, function (data) {
+                        $("#LUONGCB").val(data);
+                    });
+                }
+            });
+        });
+    </script>
+}

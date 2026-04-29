@@ -1,0 +1,102 @@
+﻿@model IEnumerable<DOANMONHOC.Models.VITRITUYENDUNG>
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+@{
+    ViewBag.Title = "Quản lý Vị trí Tuyển dụng";
+}
+
+<div class="container-fluid pt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-dark font-weight-bold">QUẢN LÝ VỊ TRÍ TUYỂN DỤNG</h2>
+        <a href="@Url.Action("Create")" class="btn btn-primary shadow-sm px-4 py-2">
+            <i class="fas fa-plus-circle mr-2"></i>Tạo vị trí mới
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light">
+                    <tr>
+                        <th style="width: 30%" class="pl-4">Vị trí & Yêu cầu</th>
+                        <th class="text-center">Chỉ tiêu</th>
+                        <th style="width: 25%">Tiến độ hồ sơ</th>
+                        <th class="text-center">Trạng thái</th>
+                        <th class="text-right pr-4">Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                      
+                        int dinhMuc = item.CHITIEU ?? 0;
+                    
+                        var listUngVien = item.UNGVIENs != null ? item.UNGVIENs.ToList() : new List<DOANMONHOC.Models.UNGVIEN>();
+
+                      
+                        var soDaPV = listUngVien.Count(u => u.KETQUA_PHONGVAN.Any(k => k.DIEM != null));
+
+                       
+                        var soTrungTuyen = listUngVien.Count(u => u.KETQUA_PHONGVAN.Any(k => k.DIEM != null && k.DIEM >= 5));
+
+                        double phanTram = dinhMuc > 0 ? ((double)soTrungTuyen / dinhMuc) * 100 : 0;
+
+                        // --- 2. HIỂN THỊ DỮ LIỆU ---
+                        <tr>
+                            @* CỘT 1: VỊ TRÍ *@
+                            <td class="pl-4">
+                                <strong class="text-primary" style="font-size: 16px;">@item.TENVT</strong> <br />
+                                <small class="text-muted"><i class="fas fa-tasks mr-1"></i> Yêu cầu: @(item.YEUCAU ?? "Chưa cập nhật")</small>
+                            </td>
+
+                            @* CỘT 2: CHỈ TIÊU *@
+                            <td class="text-center">
+                                <span class="badge badge-dark p-2" style="min-width: 60px;">@soTrungTuyen / @dinhMuc</span>
+                                <div class="progress mt-2" style="height: 6px; width: 80px; margin: 0 auto; border-radius: 10px;">
+                                    <div class="progress-bar progress-bar-striped progress-bar-animated @(phanTram >= 100 ? "bg-danger" : "bg-success")"
+                                         role="progressbar" style="width: @(phanTram > 100 ? 100 : phanTram)%"></div>
+                                </div>
+                            </td>
+
+                            @* CỘT 3: TIẾN ĐỘ *@
+                            <td>
+                                <div class="small">
+                                    <div class="mb-1"><i class="fas fa-folder-open text-warning mr-1"></i> Tổng nhận: <b>@listUngVien.Count</b></div>
+                                    <div class="mb-1"><i class="fas fa-user-clock text-info mr-1"></i> Đã PV: <b>@soDaPV</b></div>
+                                    <div class="text-success font-weight-bold"><i class="fas fa-check-circle mr-1"></i> Trúng tuyển: @soTrungTuyen</div>
+                                </div>
+                            </td>
+
+                            @* CỘT 4: TRẠNG THÁI *@
+                            <td class="text-center">
+                                @if (dinhMuc > 0 && soTrungTuyen >= dinhMuc)
+                                {
+                                    <span class="badge badge-danger px-3 py-2 text-uppercase" style="border-radius: 20px;">
+                                        <i class="fas fa-ban mr-1"></i> ĐÃ ĐỦ CHỈ TIÊU
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge badge-success px-3 py-2 text-uppercase" style="border-radius: 20px;">
+                                        <i class="fas fa-check-circle mr-1"></i> ĐANG TUYỂN
+                                    </span>
+                                }
+                            </td>
+
+                            @* CỘT 5: THAO TÁC *@
+                            <td class="text-right pr-4">
+                                <div class="btn-group">
+                                    <a href="@Url.Action("Edit", new { id = item.MAVT })" class="btn btn-sm btn-outline-primary"><i class="fas fa-edit"></i></a>
+                                    <a href="@Url.Action("Details", new { id = item.MAVT })" class="btn btn-sm btn-outline-info"><i class="fas fa-eye"></i></a>
+                                    <a href="@Url.Action("Delete", new { id = item.MAVT })" class="btn btn-sm btn-outline-danger"><i class="fas fa-trash"></i></a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div> 
+    </div> 
+</div> 

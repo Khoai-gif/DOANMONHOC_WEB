@@ -1,0 +1,34 @@
+﻿@model DOANMONHOC.Models.CHUCVU
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>CHUCVU</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.TENCV)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TENCV)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.PHUCAP)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.PHUCAP)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.MACV }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

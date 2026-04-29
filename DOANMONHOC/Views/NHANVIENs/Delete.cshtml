@@ -1,0 +1,144 @@
+﻿@model DOANMONHOC.Models.NHANVIEN
+
+@{
+    ViewBag.Title = "Delete";
+}
+
+<h2>Delete</h2>
+
+<h3>Are you sure you want to delete this?</h3>
+<div>
+    <h4>NHANVIEN</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.HOTEN)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.HOTEN)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.GIOITINH)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.GIOITINH)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.NGAYSINH)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.NGAYSINH)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.SDT)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.SDT)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.EMAIL)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.EMAIL)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.DIACHI)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.DIACHI)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.TRINHDO)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TRINHDO)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.NGAYVAOLAM)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.NGAYVAOLAM)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.LUONGCB)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.LUONGCB)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.TRANGTHAI)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TRANGTHAI)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.LoaiNV)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.LoaiNV)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CHUCVU.TENCV)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CHUCVU.TENCV)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.PHONGBAN.TENPB)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.PHONGBAN.TENPB)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.THONGTINBAOHIEM.LOAIBAOHIEM)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.THONGTINBAOHIEM.LOAIBAOHIEM)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.THONGTINSUCKHOE.TIENSUBENH)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.THONGTINSUCKHOE.TIENSUBENH)
+        </dd>
+
+    </dl>
+
+    @using (Html.BeginForm()) {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color">
+            <input type="submit" value="Delete" class="btn btn-default" /> |
+            @Html.ActionLink("Back to List", "Index")
+        </div>
+    }
+</div>
