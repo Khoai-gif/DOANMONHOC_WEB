@@ -1,15 +1,16 @@
-﻿using System;
+﻿using Newtonsoft.Json; 
+using System;
+using System.Configuration;
 using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
 using System.Web.Mvc;
-using Newtonsoft.Json; 
 
 public class ChatController : Controller
 {
-   
-    private static readonly string _apiKey = "AIzaSyApwml8POpZQahuMe1hVep8k7Q8g04JL50";
-    
+
+    private static readonly string _apiKey = ConfigurationManager.AppSettings["GeminiApiKey"];
+
     private static readonly string _url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent?key=" + _apiKey;
 
     [HttpPost]
